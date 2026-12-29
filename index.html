@@ -172,7 +172,7 @@
     letter-spacing: 0.4px;
     user-select: none;
   }
-  .chip:hover { border-color: var(--text-dim); color: var(--text); }
+  .chip:hover { border-color: var(--text-dim); }
   .chip:active { transform: translateY(1px); }
   .chip.active { background: var(--lit); border-color: var(--lit); color: var(--lit-ink); }
 
@@ -309,7 +309,7 @@
   footer a { color: var(--neon); text-decoration: none; }
   footer a:hover { color: var(--text); }
 
-  /* WORKSPACE / STAGE */
+  /* STAGE / PREVIEW */
   .bench {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 440px);
@@ -338,6 +338,26 @@
   .scene .hill.near { height: var(--land); fill: var(--h2); filter: none; }
   .scene .tower { inset: auto auto calc(var(--land) * 0.62) var(--tx); height: var(--th); width: auto; aspect-ratio: 60 / 160; transform: translateX(-50%); overflow: visible; }
   .tower .body { fill: var(--h2); } .tower .band { fill: var(--h1); } .tower .lamp { fill: var(--orb); }
+
+  .opt {
+    display: grid;
+    grid-template-columns: 116px minmax(0, 1fr);
+    gap: 10px 20px;
+    padding: 15px 0;
+    border-top: 1px solid var(--line);
+  }
+  .opt-name { font-weight: 500; font-size: 0.9375rem; padding-top: 7px; }
+
+  .frame[data-composition="centered"], .frame[data-composition="symmetry"] { --tx: 50%; --ox: 50%; --oy: 38%; }
+  .frame[data-composition="low-angle"] { --land: 13%; --th: 74cqh; }
+  .frame[data-composition="high-angle"] { --land: 52%; --th: 36cqh; --oy: 14%; }
+  .frame[data-composition="wide-shot"] { --th: 28cqh; --land: 20%; }
+  .frame[data-camera="24mm"] { --zoom: 1; }
+  .frame[data-camera="50mm"] { --zoom: 1.25; }
+  .frame[data-camera="85mm"] { --zoom: 1.45; --haze: 3px; }
+  .frame[data-camera="telephoto"] { --zoom: 1.75; }
+  .frame[data-camera="macro"] { --zoom: 2.5; --haze: 4px; }
+
   .light { pointer-events: none; }
   .frame[data-lighting="cinematic"] .light { background: radial-gradient(circle at 60% 40%, transparent 35%, rgba(3, 20, 26, 0.62)); }
   .frame[data-lighting="golden"] .light { background: linear-gradient(250deg, rgba(255, 190, 80, 0.7), rgba(226, 104, 30, 0.25)); mix-blend-mode: soft-light; }
@@ -345,6 +365,7 @@
   .frame[data-lighting="soft"] .light { background: rgba(255, 250, 240, 0.26); }
   .frame[data-lighting="dramatic"] .light { background: linear-gradient(115deg, rgba(4, 8, 9, 0.85) 25%, transparent 62%); }
   .frame[data-lighting="volumetric"] .light { background: repeating-conic-gradient(from 100deg at var(--ox) var(--oy), rgba(255, 240, 195, 0.36) 0 9deg, transparent 13deg 24deg); -webkit-mask: linear-gradient(#000 40%, transparent); mask: linear-gradient(#000 40%, transparent); }
+
   .look { pointer-events: none; }
   .frame[data-style="cinematic"] .look { background: linear-gradient(#050b0c 9%, transparent 9% 91%, #050b0c 91%); }
   .frame[data-style="cyberpunk"] .look { background: repeating-linear-gradient(rgba(3, 14, 18, 0.34) 0 1px, transparent 1px 4px); }
