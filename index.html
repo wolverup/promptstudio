@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#05050a">
-<title>TokenScanner — AI Prompt Studio</title>
+<title>PromptStudio — AI Prompt Studio</title>
 <meta name="description" content="Free viral AI image prompt generator for Leonardo.ai, Midjourney, Stable Diffusion & DALL·E. Client-side only, neon aesthetic, no signup.">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
@@ -395,7 +395,7 @@
 <div class="wrap">
   <header>
     <div class="badge"><i class="fa-solid fa-bolt"></i> NEON PROMPT STUDIO</div>
-    <h1>TokenScanner</h1>
+    <h1>PromptStudio</h1>
     <p>Generate viral, high-converting AI image prompts for Leonardo.ai, Midjourney, Stable Diffusion & DALL·E — free, client-side, neon aesthetic.</p>
     <div class="tag"><i class="fa-solid fa-shield-halved"></i> 100% Client-Side · No Data Collected · MIT Licensed</div>
   </div>
@@ -578,7 +578,7 @@
   </div>
 
   <footer>
-    <p>TokenScanner Prompt Studio · Built by <a href="https://t.me/WOLV090" target="_blank">Wolver (@WOLVup)</a> · <a href="https://github.com/wolverup/promptstudio" target="_blank">GitHub</a></p>
+    <p>PromptStudio · Built by <a href="https://t.me/WOLV090" target="_blank">Wolver (@WOLVup)</a> · <a href="https://github.com/wolverup/promptstudio" target="_blank">GitHub</a></p>
     <p>AI generation results vary by model. Always review generated content before use.</p>
   </footer>
 </div>
@@ -816,9 +816,9 @@
   document.getElementById('saveBtn').addEventListener('click', () => {
     const text = document.getElementById('promptResult').textContent;
     if (!text || text === 'Generate your first prompt to see it here...') return;
-    const saved = JSON.parse(localStorage.getItem('tokenscanner_prompts') || '[]');
+    const saved = JSON.parse(localStorage.getItem('promptstudio_prompts') || '[]');
     saved.unshift({ text, date: new Date().toISOString(), model: state.model });
-    localStorage.setItem('tokenscanner_prompts', JSON.stringify(saved));
+    localStorage.setItem('promptstudio_prompts', JSON.stringify(saved));
     renderSaved();
     showStatus('Saved to favorites!', 'ok');
   });
@@ -830,7 +830,7 @@
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = 'tokenscanner_prompt_' + Date.now() + '.txt';
+    a.download = 'promptstudio_prompt_' + Date.now() + '.txt';
     a.click();
     URL.revokeObjectURL(url);
     showStatus('Exported prompt!', 'ok');
@@ -852,7 +852,7 @@
 
   // ---------- SAVED ----------
   function renderSaved() {
-    const saved = JSON.parse(localStorage.getItem('tokenscanner_prompts') || '[]');
+    const saved = JSON.parse(localStorage.getItem('promptstudio_prompts') || '[]');
     const list = document.getElementById('savedList');
     const none = document.getElementById('noSaved');
     list.innerHTML = '';
@@ -881,7 +881,7 @@
       del.onclick = (e) => {
         e.stopPropagation();
         saved.splice(idx, 1);
-        localStorage.setItem('tokenscanner_prompts', JSON.stringify(saved));
+        localStorage.setItem('promptstudio_prompts', JSON.stringify(saved));
         renderSaved();
         showStatus('Removed from saved.', 'info');
       };
@@ -892,7 +892,7 @@
 
   document.getElementById('clearSavedBtn').addEventListener('click', () => {
     if (confirm('Clear all saved prompts?')) {
-      localStorage.removeItem('tokenscanner_prompts');
+      localStorage.removeItem('promptstudio_prompts');
       renderSaved();
       showStatus('All saved prompts cleared.', 'info');
     }

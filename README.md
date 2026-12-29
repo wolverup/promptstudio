@@ -1,8 +1,8 @@
-# TokenScanner — AI Image Prompt Generator
+# PromptStudio — AI Image Prompt Generator
 
 A free, client-side AI image prompt generator for Leonardo.ai, Midjourney, Stable Diffusion XL, and DALL·E 3. Build high-quality prompts in seconds with style, lighting, camera, and composition controls.
 
-**Live:** https://wolverup.github.io/tokenscanner/
+**Live:** https://wolverup.github.io/promptstudio/
 
 ---
 
@@ -38,7 +38,7 @@ A free, client-side AI image prompt generator for Leonardo.ai, Midjourney, Stabl
 
 ## Safety & Privacy
 
-TokenScanner runs **100% in your browser**. No prompts, images, or personal data are ever sent to a server. The full source is public and MIT licensed.
+PromptStudio runs **100% in your browser**. No prompts, images, or personal data are ever sent to a server. The full source is public and MIT licensed.
 
 **DYOR:** AI generation results vary by model. Always review generated content before use.
 
