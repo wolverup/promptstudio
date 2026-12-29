@@ -41,6 +41,14 @@
     min-height: 100vh;
     padding: 24px 16px 80px;
   }
+  body::before {
+    content: '';
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: linear-gradient(135deg, rgba(139, 92, 246, 0.06) 0%, rgba(6, 182, 212, 0.06) 50%, rgba(139, 92, 246, 0.04) 100%);
+    z-index: -1;
+    pointer-events: none;
+  }
   .wrap { max-width: 1240px; margin: 0 auto; }
 
   /* HEADER */
@@ -164,7 +172,7 @@
     letter-spacing: 0.4px;
     user-select: none;
   }
-  .chip:hover { border-color: var(--text-dim); }
+  .chip:hover { border-color: var(--text-dim); color: var(--text); }
   .chip:active { transform: translateY(1px); }
   .chip.active { background: var(--lit); border-color: var(--lit); color: var(--lit-ink); }
 
@@ -198,7 +206,7 @@
     white-space: nowrap;
     transition: background-color 0.15s, border-color 0.15s;
   }
-  .action:hover { background: var(--night-lift); border-color: var(--text-dim); }
+  .action:hover { background: var(--bg-3); border-color: var(--text-dim); }
   .action:active { transform: translateY(1px); }
   .btns .action { min-height: 50px; }
   .action.primary { background: var(--neon); border-color: var(--neon); color: var(--neon-ink); font-weight: 600; font-size: 1.0625rem; }
@@ -301,7 +309,7 @@
   footer a { color: var(--neon); text-decoration: none; }
   footer a:hover { color: var(--text); }
 
-  /* STAGE / PREVIEW */
+  /* WORKSPACE / STAGE */
   .bench {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 440px);
@@ -330,17 +338,6 @@
   .scene .hill.near { height: var(--land); fill: var(--h2); filter: none; }
   .scene .tower { inset: auto auto calc(var(--land) * 0.62) var(--tx); height: var(--th); width: auto; aspect-ratio: 60 / 160; transform: translateX(-50%); overflow: visible; }
   .tower .body { fill: var(--h2); } .tower .band { fill: var(--h1); } .tower .lamp { fill: var(--orb); }
-
-  .frame[data-composition="centered"], .frame[data-composition="symmetry"] { --tx: 50%; --ox: 50%; --oy: 38%; }
-  .frame[data-composition="low-angle"] { --land: 13%; --th: 74cqh; }
-  .frame[data-composition="high-angle"] { --land: 52%; --th: 36cqh; --oy: 14%; }
-  .frame[data-composition="wide-shot"] { --th: 28cqh; --land: 20%; }
-  .frame[data-camera="24mm"] { --zoom: 1; }
-  .frame[data-camera="50mm"] { --zoom: 1.25; }
-  .frame[data-camera="85mm"] { --zoom: 1.45; --haze: 3px; }
-  .frame[data-camera="telephoto"] { --zoom: 1.75; }
-  .frame[data-camera="macro"] { --zoom: 2.5; --haze: 4px; }
-
   .light { pointer-events: none; }
   .frame[data-lighting="cinematic"] .light { background: radial-gradient(circle at 60% 40%, transparent 35%, rgba(3, 20, 26, 0.62)); }
   .frame[data-lighting="golden"] .light { background: linear-gradient(250deg, rgba(255, 190, 80, 0.7), rgba(226, 104, 30, 0.25)); mix-blend-mode: soft-light; }
@@ -348,23 +345,13 @@
   .frame[data-lighting="soft"] .light { background: rgba(255, 250, 240, 0.26); }
   .frame[data-lighting="dramatic"] .light { background: linear-gradient(115deg, rgba(4, 8, 9, 0.85) 25%, transparent 62%); }
   .frame[data-lighting="volumetric"] .light { background: repeating-conic-gradient(from 100deg at var(--ox) var(--oy), rgba(255, 240, 195, 0.36) 0 9deg, transparent 13deg 24deg); -webkit-mask: linear-gradient(#000 40%, transparent); mask: linear-gradient(#000 40%, transparent); }
-
   .look { pointer-events: none; }
   .frame[data-style="cinematic"] .look { background: linear-gradient(#050b0c 9%, transparent 9% 91%, #050b0c 91%); }
   .frame[data-style="cyberpunk"] .look { background: repeating-linear-gradient(rgba(3, 14, 18, 0.34) 0 1px, transparent 1px 4px); }
   .frame[data-style="fantasy"] .look { background: radial-gradient(circle, #fff 1px, transparent 1.6px) 6px 9px / 41px 37px, radial-gradient(circle, #fff 0.8px, transparent 1.3px) 22px 20px / 29px 53px; -webkit-mask: linear-gradient(#000, transparent 60%); mask: linear-gradient(#000, transparent 60%); }
   .frame[data-style="anime"] .scene :is(.hill, .tower), .frame[data-medium="illustration"] .scene :is(.hill, .tower) { stroke: #0c1416; stroke-width: 2.5; }
   .frame[data-style="anime"] .orb, .frame[data-medium="illustration"] .orb { box-shadow: 0 0 0 2px #0c1416; }
-
-  .opt {
-    display: grid;
-    grid-template-columns: 116px minmax(0, 1fr);
-    gap: 10px 20px;
-    padding: 15px 0;
-    border-top: 1px solid var(--line);
-  }
-  .opt-name { font-weight: 500; font-size: 0.9375rem; padding-top: 7px; }
-
+  .hill path, .tower path { vector-effect: non-scaling-stroke; }
   .frame[data-style="oil"] .scene, .frame[data-medium="painting"] .scene { filter: url(#brush); }
 
   .guides { opacity: 0.6; --g: rgba(255, 255, 255, 0.8); }
@@ -418,7 +405,7 @@
   [data-val="warm"], .frame[data-color="warm"] { --s1: #a63a24; --s2: #f7a84b; --orb: #ffe09a; --h1: #8a2f22; --h2: #3d1512; }
   [data-val="cool"], .frame[data-color="cool"] { --s1: #0e3a63; --s2: #7fc0cf; --orb: #e4f5f4; --h1: #2e6680; --h2: #0d2738; }
 
-  .below { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 440px); gap: 48px; margin-top: 56px; padding-top: 40px; border-top: 1px solid var(--line); }
+  .below { margin-top: 56px; padding-top: 40px; border-top: 1px solid var(--line); }
 
   @media (max-width: 960px) {
     header, .bench, .below, footer { grid-template-columns: minmax(0, 1fr); }
@@ -437,7 +424,14 @@
   }
   @media (prefers-reduced-motion: reduce) { *, *::before { animation: none !important; transition: none !important; } }
 
-  .below { margin-top: 56px; padding-top: 40px; border-top: 1px solid var(--line); }
+  .opt {
+    display: grid;
+    grid-template-columns: 116px minmax(0, 1fr);
+    gap: 10px 20px;
+    padding: 15px 0;
+    border-top: 1px solid var(--line);
+  }
+  .opt-name { font-weight: 500; font-size: 0.9375rem; padding-top: 7px; }
 </style>
 </head>
 <body>
@@ -615,8 +609,8 @@
       </div>
       <div id="status" class="info" role="status"></div>
 
-      <!-- STAGE -->
-      <section class="stage" aria-label="Generated prompt">
+      <!-- STAGE: framing sketch preview -->
+      <section class="stage" aria-label="Generated prompt preview">
         <div class="viewer" aria-hidden="true">
           <div class="frame" id="frame">
             <div class="scene">
