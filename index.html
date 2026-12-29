@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0a192f">
+<title>TokenScanner — AI Image Prompt Generator</title>
+<meta name="description" content="Free AI image prompt generator for Leonardo.ai, Midjourney, Stable Diffusion. Client-side only, no data collected. Create high-quality prompts in seconds.">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+<style>
+  :root {
+    --bg: #0a192f;
+    --bg-2: #112240;
+    --bg-3: #1a2f4d;
+    --accent: #64ffda;
+    --accent-dim: #4fd1b8;
+    --accent-glow: rgba(100, 255, 218, 0.15);
+    --text: #ccd6f6;
+    --text-dim: #8a93b8;
+    --danger: #ff5555;
+    --danger-bg: #2a1414;
+    --warn: #ffb86c;
+    --ok: #50fa7b;
+    --border: #233554;
+    --radius: 10px;
+    --shadow: 0 0 20px rgba(0,0,0,0.3);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', system-ui, sans-serif;
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+  body {
+    background: radial-gradient(ellipse at top, #16335f 0%, var(--bg) 55%);
+    background-attachment: fixed;
+    padding: 24px 16px 60px;
+  }
+  .wrap { max-width: 1100px; margin: 0 auto; }
+
+  /* HEADER */
+  header { text-align: center; margin-bottom: 28px; }
+  header h1 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 800;
+    font-size: clamp(1.8rem, 5vw, 3rem);
+    color: var(--text);
+    letter-spacing: -0.5px;
+    margin-bottom: 8px;
+  }
+  header h1 .brand { color: var(--accent); }
+  header p { color: var(--text-dim); margin-top: 6px; font-size: 0.95rem; }
+  header .tag { display: inline-block; margin-top: 12px; padding: 6px 14px; border-radius: 20px; border: 1px solid var(--border); color: var(--accent); font-family: 'Space Grotesk', sans-serif; font-size: 0.8rem; font-weight: 600; letter-spacing: 1px; background: var(--bg-3); }
+
+  /* WARNING BANNER */
+  .warn-banner {
+    background: var(--danger-bg);
+    border: 1px solid var(--danger);
+    border-radius: var(--radius);
+    padding: 14px 18px;
+    margin-bottom: 24px;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+  }
+  .warn-banner i { color: var(--danger); font-size: 1.2rem; margin-top: 2px; }
+  .warn-banner strong { color: var(--danger); }
+  .warn-banner p { font-size: 0.88rem; color: #ffd6d6; }
+
+  /* CARDS */
+  .card {
+    background: var(--bg-2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+    margin-bottom: 20px;
+  }
+  .card h3 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    color: var(--accent);
+    margin-bottom: 14px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+  .card h3 i { margin-right: 8px; color: var(--accent-dim); }
+
+  label {
+    display: block;
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 600;
+    font-size: 0.8rem;
+    color: var(--accent);
+    margin-bottom: 6px;
+    letter-spacing: 0.5px;
+  }
+  label small { font-weight: 400; color: var(--text-dim); font-size: 0.72rem; }
+
+  input[type="text"], textarea, select {
+    width: 100%;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--text);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.92rem;
+    padding: 10px 12px;
+    resize: vertical;
+    transition: border-color 0.15s, box-shadow 0.15s;
+  }
+  input[type="text"]:focus, textarea:focus, select:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-glow);
+  }
+  textarea { min-height: 70px; }
+
+  .row { display: grid; gap: 12px; align-items: start; }
+  .row-2 { grid-template-columns: 1fr 1fr; }
+  .row-3 { grid-template-columns: 1fr 1fr 1fr; }
+  .row-4 { grid-template-columns: 1fr 1fr 1fr 1fr; }
+  @media (max-width: 768px) {
+    .row-2, .row-3, .row-4 { grid-template-columns: 1fr; }
+  }
+
+  /* CHIP GROUPS */
+  .chip-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 8px;
+  }
+  .chip {
+    padding: 6px 14px;
+    border-radius: 20px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--text-dim);
+    font-size: 0.82rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 600;
+    user-select: none;
+  }
+  .chip:hover { border-color: var(--accent-dim); color: var(--accent); }
+  .chip.active {
+    background: var(--accent);
+    color: var(--bg);
+    border-color: var(--accent);
+    box-shadow: 0 0 12px var(--accent-glow);
+  }
+
+  /* TOGGLES */
+  .toggle-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 10px;
+    cursor: pointer;
+    font-size: 0.85rem;
+    color: var(--text-dim);
+  }
+  .toggle-row input { width: auto; cursor: pointer; }
+  .toggle-row:hover { color: var(--text); }
+
+  /* BUTTONS */
+  .btns { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 18px; }
+  button {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    font-size: 0.9rem;
+    padding: 12px 22px;
+    border-radius: 8px;
+    border: 1px solid var(--accent);
+    background: transparent;
+    color: var(--accent);
+    cursor: pointer;
+    transition: all 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    letter-spacing: 0.5px;
+  }
+  button:hover:not(:disabled) { background: rgba(100,255,218,0.1); transform: translateY(-1px); }
+  button.primary { background: var(--accent); color: var(--bg); }
+  button.primary:hover:not(:disabled) { background: var(--accent-dim); box-shadow: 0 0 20px var(--accent-glow); }
+  button:disabled { opacity: 0.5; cursor: not-allowed; }
+  button.ghost { border-color: var(--border); color: var(--text-dim); }
+  button.ghost:hover:not(:disabled) { background: var(--border); color: var(--text); }
+  button.danger { border-color: var(--danger); color: var(--danger); }
+  button.danger:hover:not(:disabled) { background: var(--danger-bg); }
+
+  /* RESULT AREA */
+  .result-card {
+    background: var(--bg-3);
+    border: 2px solid var(--accent);
+    border-radius: var(--radius);
+    padding: 20px;
+    margin-top: 20px;
+    position: relative;
+    overflow: hidden;
+  }
+  .result-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg, var(--accent), var(--danger));
+  }
+  .result-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+  .result-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    color: var(--accent);
+    font-size: 1rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+  .result-text {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.88rem;
+    color: var(--text);
+    white-space: pre-wrap;
+    line-height: 1.6;
+    background: var(--bg);
+    padding: 14px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    margin-bottom: 12px;
+    max-height: 220px;
+    overflow-y: auto;
+  }
+  .result-meta {
+    display: flex;
+    gap: 16px;
+    font-size: 0.78rem;
+    color: var(--text-dim);
+    margin-bottom: 12px;
+  }
+  .meta-item { display: flex; align-items: center; gap: 6px; }
+  .meta-item i { color: var(--accent-dim); }
+
+  /* TOAST */
+  #toast {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%) translateY(100px);
+    background: var(--bg-2);
+    border: 1px solid var(--accent);
+    color: var(--text);
+    padding: 12px 20px;
+    border-radius: 8px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 0.85rem;
+    z-index: 1000;
+    transition: transform 0.3s, opacity 0.3s;
+    opacity: 0;
+    box-shadow: 0 0 20px var(--accent-glow);
+  }
+  #toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+
+  /* FOOTER */
+  footer { text-align: center; color: var(--text-dim); font-size: 0.78rem; margin-top: 30px; line-height: 1.7; }
+  footer a { color: var(--accent-dim); }
+
+  /* HELP */
+  .help { font-size: 0.78rem; color: var(--text-dim); margin-top: 6px; }
+  .help code { background: var(--bg-3); padding: 1px 5px; border-radius: 4px; font-size: 0.75rem; }
+
+  /* SPINNER */
+  .spinner { display: inline-block; width: 14px; height: 14px; border: 2px solid var(--border); border-top-color: var(--accent); border-radius: 50%; animation: spin 0.8s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* STATUS */
+  #status { font-family: 'JetBrains Mono', monospace; font-size: 0.82rem; margin-top: 10px; min-height: 1.2em; }
+  #status.ok { color: var(--ok); }
+  #status.err { color: var(--danger); }
+  #status.info { color: var(--text-dim); }
+
+  .word-count {
+    float: right;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.78rem;
+    font-weight: 500;
+    padding: 2px 10px;
+    border-radius: 10px;
+    background: var(--bg-3);
+    color: var(--text-dim);
+    border: 1px solid var(--border);
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>TokenScanner <span class="brand">Prompt Studio</span></h1>
+    <p>Generate high-quality AI image prompts for Leonardo.ai, Midjourney, Stable Diffusion & DALL·E — free, client-side, no signup.</p>
+    <div class="tag"><i class="fa-solid fa-shield-halved"></i> 100% Client-Side · No Data Collected · MIT Licensed</div>
+  </div>
+
+  <div class="warn-banner">
+    <i class="fa-solid fa-triangle-exclamation"></i>
+    <div>
+      <strong>Open Source &amp; Privacy-First</strong>
+      <p>This tool runs entirely in your browser. No prompts are stored, uploaded, or shared. Generate as many as you want — free forever.</p>
+    </div>
+  </div>
+
+  <!-- PROMPT BUILDER -->
+  <div class="card">
+    <label for="subject">What do you want to create?</label>
+    <input type="text" id="subject" placeholder="e.g. cyberpunk samurai, futuristic city, portrait of a wolf, alien landscape" autocomplete="off">
+    <p class="help">Enter a subject or idea. The prompt builder will expand it with style, lighting, and quality modifiers.</p>
+
+    <label class="toggle-row">
+      <input type="checkbox" id="enhance" checked />
+      <strong>AI Enhance</strong> — expand short ideas into detailed prompts automatically
+    </label>
+
+    <div class="row row-3" style="margin-top: 14px;">
+      <div>
+        <label>Style</label>
+        <div class="chip-group" id="styleChips">
+          <div class="chip active" data-val="photorealistic">Photorealistic</div>
+          <div class="chip" data-val="anime">Anime / Manga</div>
+          <div class="chip" data-val="3d">3D Render</div>
+          <div class="chip" data-val="cyberpunk">Cyberpunk</div>
+          <div class="chip" data-val="oil">Oil Painting</div>
+          <div class="chip" data-val="digital">Digital Art</div>
+          <div class="chip" data-val="cinematic">Cinematic</div>
+          <div class="chip" data-val="fantasy">Fantasy</div>
+        </div>
+      </div>
+      <div>
+        <label>Medium</label>
+        <div class="chip-group" id="mediumChips">
+          <div class="chip active" data-val="photography">Photography</div>
+          <div class="chip" data-val="illustration">Illustration</div>
+          <div class="chip" data-val="painting">Painting</div>
+          <div class="chip" data-val="sculpture">Sculpture</div>
+          <div class="chip" data-val="concept">Concept Art</div>
+          <div class="chip" data-val="pixel">Pixel Art</div>
+        </div>
+      </div>
+      <div>
+        <label>Lighting</label>
+        <div class="chip-group" id="lightingChips">
+          <div class="chip active" data-val="cinematic">Cinematic</div>
+          <div class="chip" data-val="golden">Golden Hour</div>
+          <div class="chip" data-val="neon">Neon</div>
+          <div class="chip" data-val="soft">Soft</div>
+          <div class="chip" data-val="dramatic">Dramatic</div>
+          <div class="chip" data-val="volumetric">Volumetric</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="row row-3" style="margin-top: 12px;">
+      <div>
+        <label>Camera / Lens</label>
+        <div class="chip-group" id="cameraChips">
+          <div class="chip active" data-val="35mm">35mm</div>
+          <div class="chip" data-val="50mm">50mm</div>
+          <div class="chip" data-val="85mm">85mm</div>
+          <div class="chip" data-val="24mm">24mm Wide</div>
+          <div class="chip" data-val="macro">Macro</div>
+          <div class="chip" data-val="telephoto">Telephoto</div>
+        </div>
+      </div>
+      <div>
+        <label>Composition</label>
+        <div class="chip-group" id="compositionChips">
+          <div class="chip active" data-val="rule-of-thirds">Rule of Thirds</div>
+          <div class="chip" data-val="centered">Centered</div>
+          <div class="chip" data-val="symmetry">Symmetry</div>
+          <div class="chip" data-val="low-angle">Low Angle</div>
+          <div class="chip" data-val="high-angle">High Angle</div>
+          <div class="chip" data-val="wide-shot">Wide Shot</div>
+        </div>
+      </div>
+      <div>
+        <label>Color Palette</label>
+        <div class="chip-group" id="colorChips">
+          <div class="chip active" data-val="vibrant">Vibrant</div>
+          <div class="chip" data-val="muted">Muted</div>
+          <div class="chip" data-val="monochrome">Monochrome</div>
+          <div class="chip" data-val="pastel">Pastel</div>
+          <div class="chip" data-val="high-contrast">High Contrast</div>
+          <div class="chip" data-val="warm">Warm</div>
+          <div class="chip" data-val="cool">Cool</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="row row-2" style="margin-top: 12px;">
+      <div>
+        <label>Aspect Ratio</label>
+        <div class="chip-group" id="ratioChips">
+          <div class="chip active" data-val="1:1">1:1 Square</div>
+          <div class="chip" data-val="16:9">16:9 Wide</div>
+          <div class="chip" data-val="9:16">9:16 Tall</div>
+          <div class="chip" data-val="3:2">3:2 Photo</div>
+          <div class="chip" data-val="4:5">4:5 Portrait</div>
+          <div class="chip" data-val="21:9">21:9 Ultrawide</div>
+        </div>
+      </div>
+      <div>
+        <label>AI Model Target</label>
+        <div class="chip-group" id="modelChips">
+          <div class="chip active" data-val="leonardo">Leonardo.ai</div>
+          <div class="chip" data-val="midjourney">Midjourney</div>
+          <div class="chip" data-val="sdxl">Stable Diffusion XL</div>
+          <div class="chip" data-val="dalle">DALL·E 3</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="btns" style="margin-top: 16px;">
+      <button class="primary" id="generateBtn"><i class="fa-solid fa-magic"></i> Generate Prompt</button>
+      <button id="randomBtn"><i class="fa-solid fa-dice"></i> Randomize</button>
+      <button class="ghost" id="clearBtn"><i class="fa-solid fa-eraser"></i> Clear</button>
+    </div>
+    <div id="status" class="info"></div>
+  </div>
+
+  <!-- GENERATED PROMPT -->
+  <div class="result-card">
+    <div class="result-header">
+      <div class="result-title"><i class="fa-solid fa-wand-magic-sparkles"></i> Generated Prompt</div>
+      <div style="display:flex;gap:8px;">
+        <button class="ghost" id="copyBtn" style="padding:6px 12px;font-size:0.8rem;"><i class="fa-regular fa-copy"></i> Copy</button>
+        <button class="ghost" id="saveBtn" style="padding:6px 12px;font-size:0.8rem;"><i class="fa-solid fa-bookmark"></i> Save</button>
+        <button class="ghost danger" id="exportBtn" style="padding:6px 12px;font-size:0.8rem;"><i class="fa-solid fa-download"></i> Export</button>
+      </div>
+    </div>
+    <div id="promptResult" class="result-text">Generate your first prompt to see it here...</div>
+    <div class="result-meta">
+      <div class="meta-item"><i class="fa-solid fa-hashtag"></i> <span id="wordCount">0</span> words</div>
+      <div class="meta-item"><i class="fa-solid fa-clock"></i> <span id="estTime">&lt;30s</span> generate</div>
+      <div class="meta-item"><i class="fa-solid fa-tag"></i> <span id="modelLabel">Leonardo.ai</span></div>
+    </div>
+    <div class="btns" style="justify-content:flex-end;margin-top:8px;">
+      <button class="ghost" id="enhanceMoreBtn" style="padding:6px 14px;font-size:0.8rem;"><i class="fa-solid fa-wand-magic"></i> Enhance More</button>
+      <button class="ghost" id="negativeBtn" style="padding:6px 14px;font-size:0.8rem;"><i class="fa-solid fa-eye-slash"></i> Show Negative</button>
+    </div>
+    <div id="negativePrompt" style="margin-top:10px;padding:10px;background:var(--danger-bg);border:1px solid var(--danger);border-radius:8px;font-family:'JetBrains Mono',monospace;font-size:0.82rem;color:#ffd6d6;display:none;"></div>
+  </div>
+
+  <!-- SAVED PROMPTS -->
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <h3><i class="fa-solid fa-folder-open"></i> Saved Prompts</h3>
+      <button class="ghost" id="clearSavedBtn" style="padding:4px 10px;font-size:0.75rem;"><i class="fa-solid fa-trash"></i> Clear All</button>
+    </div>
+    <div id="savedList" style="margin-top:12px;display:flex;flex-wrap:wrap;gap:10px;"></div>
+    <div id="noSaved" style="color:var(--text-dim);font-size:0.85rem;font-style:italic;margin-top:12px;">No saved prompts yet. Generate and save your favorites.</div>
+  </div>
+
+  <!-- TIPS -->
+  <div class="card">
+    <h3><i class="fa-solid fa-lightbulb"></i> Prompt Tips</h3>
+    <div class="row row-3" style="margin-top:12px;">
+      <div>
+        <strong>Be Specific</strong><br>
+        <small style="color:var(--text-dim);">Instead of "a cat," try "a fluffy Maine Coon cat sitting on a windowsill, golden hour light."</small>
+      </div>
+      <div>
+        <strong>Add Quality Modifiers</strong><br>
+        <small style="color:var(--text-dim);">Words like "8k, highly detailed, masterpiece, trending on ArtStation" boost quality.</small>
+      </div>
+      <div>
+        <strong>Use Negative Prompts</strong><br>
+        <small style="color:var(--text-dim);">Tell the AI what to avoid: "blurry, low quality, distorted, extra fingers."</small>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <p>TokenScanner — AI Prompt Studio · Built by Wolver (@WOLVup) · <a href="https://t.me/WOLV090" target="_blank">Telegram</a> · <a href="https://github.com/wolverup/tokenscanner" target="_blank">GitHub</a></p>
+    <p>Based on public internet data. AI generation results may vary by model. Always review generated content before use.</p>
+  </footer>
+</div>
+
+<script>
+  // ---------- STATE ----------
+  let state = {
+    subject: '',
+    style: 'photorealistic',
+    medium: 'photography',
+    lighting: 'cinematic',
+    camera: '35mm',
+    composition: 'rule-of-thirds',
+    color: 'vibrant',
+    ratio: '1:1',
+    model: 'leonardo',
+    enhance: true
+  };
+
+  // ---------- PRESETS ----------
+  const STYLE_PRESETS = {
+    photorealistic: { prefix: 'photorealistic, highly detailed, 8k resolution', suffix: 'shot on 35mm lens, f/1.8, sharp focus, natural lighting' },
+    anime: { prefix: 'anime style, manga illustration, cel shaded, vibrant colors', suffix: 'by Studio Ghibli and Makoto Shinkai, clean line art' },
+    '3d': { prefix: '3D render, octane render, unreal engine 5, ray tracing', suffix: 'detailed textures, studio lighting, 8k' },
+    cyberpunk: { prefix: 'cyberpunk aesthetic, neon lights, futuristic, synthwave', suffix: 'dark cityscape, holographic, high contrast' },
+    oil: { prefix: 'oil painting, canvas texture, impasto, classical art', suffix: 'by Rembrandt and Van Gogh, rich colors' },
+    digital: { prefix: 'digital art, concept art, trending on ArtStation', suffix: 'detailed, sharp focus, professional' },
+    cinematic: { prefix: 'cinematic shot, movie still, anamorphic lens', suffix: 'color graded, dramatic composition' },
+    fantasy: { prefix: 'fantasy art, epic, magical, otherworldly', suffix: 'by Greg Rutkowski and Alan Lee, detailed' }
+  };
+
+  const MEDIUM_MODIFIERS = {
+    photography: 'photography, raw photo, unedited',
+    illustration: 'illustration, drawn by hand, ink',
+    painting: 'painting, brush strokes, canvas',
+    sculpture: 'sculpture, marble, carved, statue',
+    concept: 'concept art, design sheet, multiple views',
+    pixel: 'pixel art, 16-bit, retro game, dithering'
+  };
+
+  const LIGHTING_MODIFIERS = {
+    cinematic: 'cinematic lighting, dramatic shadows',
+    golden: 'golden hour lighting, warm sunlight, sunset',
+    neon: 'neon lighting, cyberpunk glow, vibrant neon',
+    soft: 'soft lighting, diffused light, gentle shadows',
+    dramatic: 'dramatic lighting, high contrast, chiaroscuro',
+    volumetric: 'volumetric lighting, god rays, atmospheric'
+  };
+
+  const CAMERA_MODIFIERS = {
+    '35mm': '35mm lens, standard view',
+    '50mm': '50mm lens, natural perspective',
+    '85mm': '85mm lens, portrait, bokeh',
+    '24mm': '24mm wide angle lens',
+    macro: 'macro photography, extreme close-up, fine detail',
+    telephoto: 'telephoto lens, compressed perspective'
+  };
+
+  const COMPOSITION_MODIFIERS = {
+    'rule-of-thirds': 'rule of thirds composition',
+    centered: 'centered composition, symmetrical',
+    symmetry: 'perfect symmetry, mirror image',
+    'low-angle': 'low angle shot, heroic perspective',
+    'high-angle': 'high angle shot, bird eye view',
+    'wide-shot': 'wide shot, expansive view'
+  };
+
+  const COLOR_MODIFIERS = {
+    vibrant: 'vibrant colors, saturated, rich palette',
+    muted: 'muted colors, desaturated, subtle tones',
+    monochrome: 'monochrome, black and white, grayscale',
+    pastel: 'pastel colors, soft palette, light tones',
+    'high-contrast': 'high contrast, deep shadows, bright highlights',
+    warm: 'warm color temperature, golden tones',
+    cool: 'cool color temperature, blue tones'
+  };
+
+  const MODEL_SUFFIXES = {
+    leonardo: 'PhotoReal, Alchemy, high contrast, detailed texture',
+    midjourney: '--ar 16:9 --stylize 250 --v 6',
+    sdxl: 'SDXL, detailed, high quality, epic composition',
+    dalle: 'detailed description, high quality, artistic'
+  };
+
+  const NEGATIVE_PROMPTS = {
+    default: 'blurry, low quality, distorted, extra fingers, mutated hands, poorly drawn face, mutation, deformed, blurry, dehydrated, bad anatomy, bad proportions, extra limbs, cloned face, disfigured, gross proportions, malformed limbs, missing arms, missing legs, extra arms, extra legs, fused fingers, too many fingers, long neck, cross-eyed, mutated hands, polar lowres, bad body, bad hands, text, error, missing fingers, missing digit, extra digits, cropped, worst quality, low quality, normal quality, jpeg artifacts, signature, watermark, username, blurry',
+    photorealistic: 'cartoon, anime, illustration, painting, drawing, art, CGI, render, fake, blurry, low quality',
+    anime: 'photorealistic, 3D, realistic, Western cartoon, blurry, low quality',
+    '3d': '2D, flat, drawing, painting, sketch, blurry, low quality'
+  };
+
+  // ---------- INIT ----------
+  const styleChips = document.querySelectorAll('#styleChips .chip');
+  const mediumChips = document.querySelectorAll('#mediumChips .chip');
+  const lightingChips = document.querySelectorAll('#lightingChips .chip');
+  const cameraChips = document.querySelectorAll('#cameraChips .chip');
+  const compositionChips = document.querySelectorAll('#compositionChips .chip');
+  const colorChips = document.querySelectorAll('#colorChips .chip');
+  const ratioChips = document.querySelectorAll('#ratioChips .chip');
+  const modelChips = document.querySelectorAll('#modelChips .chip');
+
+  function setupChipGroup(group, key) {
+    group.forEach(chip => {
+      chip.addEventListener('click', () => {
+        group.forEach(c => c.classList.remove('active'));
+        chip.classList.add('active');
+        state[key] = chip.dataset.val;
+        updateStatus('Updated ' + key + ' to ' + chip.dataset.val);
+      });
+    });
+  }
+
+  setupChipGroup(styleChips, 'style');
+  setupChipGroup(mediumChips, 'medium');
+  setupChipGroup(lightingChips, 'lighting');
+  setupChipGroup(cameraChips, 'camera');
+  setupChipGroup(compositionChips, 'composition');
+  setupChipGroup(colorChips, 'color');
+  setupChipGroup(ratioChips, 'ratio');
+  setupChipGroup(modelChips, 'model');
+
+  // ---------- SUBJECT INPUT ----------
+  const subjectEl = document.getElementById('subject');
+  const enhanceEl = document.getElementById('enhance');
+
+  subjectEl.addEventListener('input', (e) => {
+    state.subject = e.target.value.trim();
+  });
+
+  enhanceEl.addEventListener('change', (e) => {
+    state.enhance = e.target.checked;
+  });
+
+  // ---------- GENERATE ----------
+  function generatePrompt() {
+    const subj = state.subject;
+    if (!subj) {
+      showStatus('Please enter a subject first.', 'err');
+      return;
+    }
+
+    const style = STYLE_PRESETS[state.style] || STYLE_PRESETS.photorealistic;
+    const medium = MEDIUM_MODIFIERS[state.medium] || '';
+    const lighting = LIGHTING_MODIFIERS[state.lighting] || '';
+    const camera = CAMERA_MODIFIERS[state.camera] || '';
+    const composition = COMPOSITION_MODIFIERS[state.composition] || '';
+    const color = COLOR_MODIFIERS[state.color] || '';
+    const modelSuffix = MODEL_SUFFIXES[state.model] || '';
+
+    let prompt = '';
+
+    if (state.enhance) {
+      // Build enhanced prompt
+      const parts = [];
+      parts.push(subj);
+      parts.push(style.prefix);
+      if (medium) parts.push(medium);
+      if (lighting) parts.push(lighting);
+      if (camera) parts.push(camera);
+      if (composition) parts.push(composition);
+      if (color) parts.push(color);
+      parts.push(style.suffix);
+      if (modelSuffix) parts.push(modelSuffix);
+
+      prompt = parts.join(', ');
+    } else {
+      // Simple prompt
+      prompt = subj + ', ' + style.prefix + ', ' + style.suffix;
+      if (modelSuffix) prompt += ', ' + modelSuffix;
+    }
+
+    // Clean up double spaces/commas
+    prompt = prompt.replace(/,+/g, ', ').replace(/\s+/g, ' ').trim();
+
+    // Display
+    const resultEl = document.getElementById('promptResult');
+    resultEl.textContent = prompt;
+    document.getElementById('wordCount').textContent = prompt.split(/\s+/).length;
+
+    // Negative prompt
+    const negEl = document.getElementById('negativePrompt');
+    const negText = NEGATIVE_PROMPTS[state.style] || NEGATIVE_PROMPTS.default;
+    negEl.innerHTML = '<strong>Negative Prompt:</strong> ' + negText;
+
+    showStatus('Prompt generated successfully!', 'ok');
+    saveToHistory(prompt);
+  }
+
+  function generateRandom() {
+    const subjects = [
+      'cyberpunk neon samurai', 'ancient forest spirit', 'steampunk airship', 'underwater city',
+      'robot with flower crown', 'volcano dragon', 'crystal cave', 'futuristic motorcycle',
+      'ghost in neon rain', 'celestial wolf', 'cybernetic owl', 'punk rock skeleton',
+      'floating islands', 'neon ramen shop', 'cybernetic heart', 'ancient library'
+    ];
+    const styles = ['photorealistic', 'anime', '3d', 'cyberpunk', 'oil', 'digital', 'cinematic', 'fantasy'];
+    const mediums = ['photography', 'illustration', 'painting', 'concept', 'pixel'];
+    const lightings = ['cinematic', 'golden', 'neon', 'soft', 'dramatic', 'volumetric'];
+    const cameras = ['35mm', '50mm', '85mm', '24mm', 'macro', 'telephoto'];
+    const comps = ['rule-of-thirds', 'centered', 'symmetry', 'low-angle', 'high-angle', 'wide-shot'];
+    const colors = ['vibrant', 'muted', 'monochrome', 'pastel', 'high-contrast', 'warm', 'cool'];
+    const ratios = ['1:1', '16:9', '9:16', '3:2', '4:5', '21:9'];
+    const models = ['leonardo', 'midjourney', 'sdxl', 'dalle'];
+
+    const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
+
+    subjectEl.value = pick(subjects);
+    state.subject = subjectEl.value;
+
+    // Click random chips from each group
+    const clickRandom = (group) => group[Math.floor(Math.random() * group.length)].click();
+    clickRandom(styleChips);
+    clickRandom(mediumChips);
+    clickRandom(lightingChips);
+    clickRandom(cameraChips);
+    clickRandom(compositionChips);
+    clickRandom(colorChips);
+    clickRandom(ratioChips);
+    clickRandom(modelChips);
+
+    showStatus('Randomized! Click Generate Prompt.', 'info');
+  }
+
+  function clearAll() {
+    subjectEl.value = '';
+    state.subject = '';
+    document.getElementById('promptResult').textContent = 'Generate your first prompt to see it here...';
+    document.getElementById('wordCount').textContent = '0';
+    document.getElementById('negativePrompt').style.display = 'none';
+    showStatus('Cleared.', 'info');
+  }
+
+  // ---------- COPY / SAVE / EXPORT ----------
+  document.getElementById('copyBtn').addEventListener('click', () => {
+    const text = document.getElementById('promptResult').textContent;
+    if (!text || text === 'Generate your first prompt to see it here...') return;
+    navigator.clipboard.writeText(text).then(() => {
+      showStatus('Copied to clipboard!', 'ok');
+    });
+  });
+
+  document.getElementById('saveBtn').addEventListener('click', () => {
+    const text = document.getElementById('promptResult').textContent;
+    if (!text || text === 'Generate your first prompt to see it here...') return;
+    const saved = JSON.parse(localStorage.getItem('tokenscanner_prompts') || '[]');
+    saved.unshift({ text, date: new Date().toISOString(), model: state.model });
+    localStorage.setItem('tokenscanner_prompts', JSON.stringify(saved));
+    renderSaved();
+    showStatus('Saved to favorites!', 'ok');
+  });
+
+  document.getElementById('exportBtn').addEventListener('click', () => {
+    const text = document.getElementById('promptResult').textContent;
+    if (!text || text === 'Generate your first prompt to see it here...') return;
+    const blob = new Blob([text], { type: 'text/plain' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'tokenscanner_prompt_' + Date.now() + '.txt';
+    a.click();
+    URL.revokeObjectURL(url);
+    showStatus('Exported prompt!', 'ok');
+  });
+
+  document.getElementById('enhanceMoreBtn').addEventListener('click', () => {
+    const current = document.getElementById('promptResult').textContent;
+    if (!current || current === 'Generate your first prompt to see it here...') return;
+    const enhanced = current + ', hyperdetailed, intricate, masterpiece, best quality, award-winning';
+    document.getElementById('promptResult').textContent = enhanced;
+    document.getElementById('wordCount').textContent = enhanced.split(/\s+/).length;
+    showStatus('Enhanced further!', 'ok');
+  });
+
+  document.getElementById('negativeBtn').addEventListener('click', () => {
+    const neg = document.getElementById('negativePrompt');
+    neg.style.display = neg.style.display === 'none' ? 'block' : 'none';
+  });
+
+  // ---------- SAVED PROMPTS ----------
+  function renderSaved() {
+    const saved = JSON.parse(localStorage.getItem('tokenscanner_prompts') || '[]');
+    const list = document.getElementById('savedList');
+    const none = document.getElementById('noSaved');
+    list.innerHTML = '';
+    if (saved.length === 0) {
+      none.style.display = 'block';
+      return;
+    }
+    none.style.display = 'none';
+    saved.forEach((item, idx) => {
+      const el = document.createElement('div');
+      el.className = 'chip';
+      el.style.background = 'var(--bg-3)';
+      el.style.borderColor = 'var(--accent-dim)';
+      el.style.color = 'var(--text)';
+      el.style.cursor = 'pointer';
+      el.title = item.text;
+      el.textContent = (item.text.length > 40 ? item.text.slice(0, 40) + '…' : item.text) + ' [' + item.model + ']';
+      el.onclick = () => {
+        document.getElementById('promptResult').textContent = item.text;
+        document.getElementById('wordCount').textContent = item.text.split(/\s+/).length;
+        showStatus('Loaded saved prompt!', 'ok');
+      };
+      const del = document.createElement('span');
+      del.innerHTML = ' <i class="fa-solid fa-trash" style="font-size:0.7rem;color:var(--danger);margin-left:6px;"></i>';
+      del.style.cursor = 'pointer';
+      del.onclick = (e) => {
+        e.stopPropagation();
+        saved.splice(idx, 1);
+        localStorage.setItem('tokenscanner_prompts', JSON.stringify(saved));
+        renderSaved();
+        showStatus('Removed from saved!', 'info');
+      };
+      el.appendChild(del);
+      list.appendChild(el);
+    });
+  }
+
+  document.getElementById('clearSavedBtn').addEventListener('click', () => {
+    if (confirm('Clear all saved prompts?')) {
+      localStorage.removeItem('tokenscanner_prompts');
+      renderSaved();
+      showStatus('All saved prompts cleared.', 'info');
+    }
+  });
+
+  // ---------- EVENTS ----------
+  document.getElementById('generateBtn').addEventListener('click', generatePrompt);
+  document.getElementById('randomBtn').addEventListener('click', generateRandom);
+  document.getElementById('clearBtn').addEventListener('click', clearAll);
+
+  // Enter key generates
+  subjectEl.addEventListener('keypress', (e) => {
+    if (e.key === 'Enter') generatePrompt();
+  });
+
+  // ---------- INIT ----------
+  renderSaved();
+  updateStatus('Ready — enter a subject and generate your first prompt.');
+
+  function showStatus(msg, type = 'info') {
+    const el = document.getElementById('status');
+    el.textContent = msg;
+    el.className = type;
+    setTimeout(() => { el.textContent = ''; }, 4000);
+  }
+
+  function updateStatus(msg) {
+    const el = document.getElementById('status');
+    el.textContent = msg;
+    el.className = 'info';
+  }
+</script>
+</body>
+</html>
