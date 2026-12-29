@@ -3,99 +3,85 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#0b2b2d">
 <title>PromptStudio — AI Image Prompt Generator</title>
 <meta name="description" content="Free AI image prompt generator for Leonardo.ai, Midjourney, Stable Diffusion & DALL·E. Client-side only, no signup.">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@400;500&family=Spline+Sans:wght@400;500;600&family=Tilt+Neon&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
 <style>
   :root {
-    --bg: #f8fafc;
-    --bg-2: #ffffff;
-    --bg-3: #f1f5f9;
-    --accent: #8b5cf6;
-    --accent-2: #06b6d4;
-    --accent-glow: rgba(139, 92, 246, 0.25);
-    --text: #0f172a;
-    --text-dim: #64748b;
-    --danger: #ef4444;
-    --warn: #f59e0b;
-    --ok: #22c55e;
-    --border: rgba(226, 232, 240, 0.8);
-    --radius: 16px;
-    --shadow: 0 10px 40px -10px rgba(0, 0, 0, 0.08);
-    --glass: rgba(255, 255, 255, 0.7);
-    --glass-border: rgba(255, 255, 255, 0.9);
+    --bg: #0b2b2d;
+    --bg-2: #071f21;
+    --bg-3: #133c3d;
+    --line: #28504f;
+    --line-strong: #4b7672;
+    --text: #e8f3e9;
+    --text-dim: #a5c2ba;
+    --neon: #ff7354;
+    --neon-ink: #2a0c05;
+    --lit: #dcf0dd;
+    --lit-ink: #0b2b2d;
+    --danger: #ff9d8a;
+    --ok: #9fe3b0;
+    --sign: 'Tilt Neon', 'Spline Sans', sans-serif;
+    --sans: 'Spline Sans', 'Segoe UI', sans-serif;
+    --mono: 'Spline Sans Mono', ui-monospace, monospace;
+    --radius: 14px;
+    --shadow: 0 10px 40px -10px rgba(7, 31, 33, 0.55);
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html { scroll-behavior: smooth; }
   body {
     background: var(--bg);
     color: var(--text);
-    font-family: 'Inter', system-ui, sans-serif;
-    line-height: 1.6;
+    font-family: var(--sans);
+    font-size: 1rem;
+    line-height: 1.55;
     min-height: 100vh;
     padding: 24px 16px 80px;
   }
-  body::before {
-    content: '';
-    position: fixed;
-    top: 0; left: 0; width: 100%; height: 100%;
-    background: linear-gradient(135deg, rgba(139, 92, 246, 0.08) 0%, rgba(6, 182, 212, 0.08) 50%, rgba(139, 92, 246, 0.04) 100%);
-    z-index: -1;
-    pointer-events: none;
-  }
-  .wrap { max-width: 1000px; margin: 0 auto; }
+  .wrap { max-width: 1240px; margin: 0 auto; }
 
   /* HEADER */
-  header { text-align: center; margin: 12px 0 30px; }
+  header {
+    display: grid;
+    grid-template-columns: auto minmax(0, 25rem);
+    justify-content: space-between;
+    align-items: end;
+    gap: 16px 48px;
+    padding: 36px 0 32px;
+  }
   header .badge {
     display: inline-flex;
     align-items: center;
     gap: 8px;
     padding: 7px 18px;
     border-radius: 999px;
-    background: linear-gradient(135deg, var(--accent), var(--accent-2));
-    color: #fff;
-    font-family: 'Space Grotesk', sans-serif;
+    background: linear-gradient(135deg, var(--neon), #f97316);
+    color: var(--neon-ink);
+    font-family: var(--sign);
     font-weight: 700;
     font-size: 0.75rem;
-    letter-spacing: 1.2px;
+    letter-spacing: 1.5px;
     text-transform: uppercase;
-    box-shadow: 0 0 25px var(--accent-glow);
-    margin-bottom: 14px;
-    animation: pulseGlow 3s ease-in-out infinite;
+    box-shadow: 0 0 25px rgba(255, 115, 84, 0.35);
+    margin-bottom: 0;
   }
   header h1 {
-    font-family: 'Space Grotesk', sans-serif;
-    font-weight: 800;
-    font-size: clamp(1.9rem, 5vw, 2.8rem);
-    letter-spacing: -0.5px;
-    line-height: 1.15;
-    margin-bottom: 10px;
-    color: var(--text);
-    background: linear-gradient(135deg, var(--text) 0%, var(--accent) 50%, var(--accent-2) 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-  }
-  header p { color: var(--text-dim); font-size: 1rem; max-width: 640px; margin: 0 auto 18px; font-weight: 400; }
-  header .tag {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 8px 20px;
-    border-radius: 10px;
-    border: 1px solid var(--border);
-    background: var(--bg-2);
-    color: var(--text-dim);
-    font-family: 'Space Grotesk', sans-serif;
-    font-weight: 700;
-    font-size: 0.75rem;
+    font-family: var(--sign);
+    font-weight: 400;
+    font-size: clamp(3.1rem, 9.2vw, 7.25rem);
+    line-height: 1;
+    letter-spacing: -0.015em;
+    color: var(--neon);
+    margin-bottom: 16px;
     letter-spacing: 1px;
-    backdrop-filter: blur(10px);
-    box-shadow: var(--shadow);
+    text-transform: uppercase;
+    text-shadow: 0 0 0.35em rgba(255, 98, 64, 0.42), 0 0.05em 0 rgba(4, 18, 19, 0.55);
   }
+  header p { color: var(--text); }
+  header .tag { color: var(--text-dim); font-size: 0.875rem; margin-top: 8px; }
 
   /* CARDS */
   .card {
@@ -109,56 +95,45 @@
     position: relative;
     overflow: hidden;
   }
-  .card::before {
-    content: '';
-    position: absolute;
-    top: 0; left: 0; right: 0; height: 3px;
-    background: linear-gradient(90deg, var(--accent), var(--accent-2));
-    opacity: 0.7;
-  }
   .card h3 {
-    font-family: 'Space Grotesk', sans-serif;
-    font-weight: 700;
-    font-size: 0.95rem;
-    color: var(--accent);
+    font-family: var(--sign);
+    font-weight: 400;
+    font-size: 1.375rem;
     margin-bottom: 16px;
-    letter-spacing: 1px;
-    text-transform: uppercase;
-    display: flex;
-    align-items: center;
-    gap: 10px;
+    color: var(--text);
+    margin-top: 0;
   }
-  .card h3 i { color: var(--accent-2); filter: drop-shadow(0 0 6px var(--accent-glow)); }
 
   label {
     display: block;
-    font-family: 'Space Grotesk', sans-serif;
+    font-family: var(--sans);
     font-weight: 600;
-    font-size: 0.72rem;
+    font-size: 0.9375rem;
     color: var(--text-dim);
     margin-bottom: 6px;
     letter-spacing: 0.8px;
     text-transform: uppercase;
   }
-  label small { font-weight: 400; color: var(--text-dim); font-size: 0.72rem; }
-
   input[type="text"], textarea, select {
     width: 100%;
     background: var(--bg-3);
     border: 1px solid var(--border);
     border-radius: 10px;
     color: var(--text);
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--mono);
     font-size: 0.9rem;
     padding: 12px 14px;
     resize: vertical;
-    transition: all 0.25s;
+    transition: border-color 0.15s;
     box-shadow: inset 0 2px 4px rgba(0,0,0,0.03);
   }
+  input[type="text"]::placeholder { color: #8fb0a7; font-weight: 400; }
+  input[type="text"]:hover { border-color: var(--text-dim); }
   input[type="text"]:focus, textarea:focus, select:focus {
     outline: none;
-    border-color: var(--accent);
-    box-shadow: inset 0 2px 4px rgba(0,0,0,0.03), 0 0 20px var(--accent-glow);
+    outline: 2px solid var(--neon);
+    outline-offset: 0;
+    border-color: var(--neon);
     background: var(--bg-2);
   }
   textarea { min-height: 72px; }
@@ -173,8 +148,7 @@
   .chip-group {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px;
-    margin-top: 8px;
+    gap: 7px;
   }
   .chip {
     padding: 7px 16px;
@@ -185,71 +159,52 @@
     font-size: 0.78rem;
     cursor: pointer;
     transition: all 0.25s;
-    font-family: 'Space Grotesk', sans-serif;
+    font-family: var(--sans);
     font-weight: 600;
     letter-spacing: 0.4px;
     user-select: none;
   }
-  .chip:hover { border-color: var(--accent); color: var(--accent); background: rgba(139, 92, 246, 0.05); }
-  .chip.active {
-    background: linear-gradient(135deg, var(--accent), var(--accent-2));
-    color: #fff;
-    border-color: var(--accent);
-    box-shadow: 0 0 20px var(--accent-glow);
-  }
+  .chip:hover { border-color: var(--text-dim); }
+  .chip:active { transform: translateY(1px); }
+  .chip.active { background: var(--lit); border-color: var(--lit); color: var(--lit-ink); }
 
   /* TOGGLES */
   .toggle-row {
     display: flex;
-    align-items: center;
+    align-items: baseline;
     gap: 10px;
-    margin-top: 10px;
+    margin: 14px 0 24px;
     cursor: pointer;
-    font-size: 0.85rem;
+    font-size: 0.9375rem;
     color: var(--text-dim);
-    font-family: 'Space Grotesk', sans-serif;
+    font-family: var(--sans);
     font-weight: 500;
     letter-spacing: 0.4px;
   }
-  .toggle-row input { width: auto; cursor: pointer; accent-color: var(--accent); }
-  .toggle-row:hover { color: var(--text); }
+  .toggle-row input { width: 17px; height: 17px; flex: none; accent-color: var(--neon); cursor: pointer; transform: translateY(3px); }
+  .toggle-row strong { color: var(--text); font-weight: 600; }
 
   /* BUTTONS */
   .btns { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 20px; }
-  button {
-    font-family: 'Space Grotesk', sans-serif;
-    font-weight: 700;
-    font-size: 0.85rem;
-    padding: 13px 24px;
-    border-radius: 10px;
-    border: 1px solid var(--accent);
-    background: linear-gradient(135deg, var(--accent), var(--accent-2));
-    color: #fff;
+  .action {
+    font: 500 0.9375rem/1.2 var(--sans);
     cursor: pointer;
-    transition: all 0.25s;
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    letter-spacing: 0.6px;
-    text-transform: uppercase;
-    box-shadow: 0 0 25px var(--accent-glow);
-  }
-  button:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 0 45px var(--accent-glow), 0 0 55px rgba(6, 182, 212, 0.25); filter: brightness(1.1); }
-  button:active { transform: translateY(0); }
-  button:disabled { opacity: 0.5; cursor: not-allowed; box-shadow: none; }
-  button.ghost {
-    background: transparent;
+    color: var(--text);
+    background: none;
     border: 1px solid var(--border);
-    color: var(--text-dim);
-    box-shadow: none;
+    border-radius: 10px;
+    min-height: 40px;
+    padding: 0 14px;
+    white-space: nowrap;
+    transition: background-color 0.15s, border-color 0.15s;
   }
-  button.ghost:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); box-shadow: 0 0 15px var(--accent-glow); }
-  button.danger {
-    background: linear-gradient(135deg, var(--danger), #f97316);
-    color: #fff;
-    box-shadow: 0 0 25px rgba(239, 68, 68, 0.3);
-  }
-  button.danger:hover:not(:disabled) { box-shadow: 0 0 40px rgba(239, 68, 68, 0.45); }
+  .action:hover { background: var(--night-lift); border-color: var(--text-dim); }
+  .action:active { transform: translateY(1px); }
+  .btns .action { min-height: 50px; }
+  .action.primary { background: var(--neon); border-color: var(--neon); color: var(--neon-ink); font-weight: 600; font-size: 1.0625rem; }
+  .action.primary:hover { background: #ff8b70; border-color: #ff8b70; }
+  .action.quiet { border-color: transparent; color: var(--text-dim); }
+  .action.quiet:hover { color: var(--text); }
 
   /* RESULT */
   .result-card {
@@ -258,35 +213,22 @@
     border-radius: var(--radius);
     padding: 22px;
     margin-top: 20px;
-    backdrop-filter: blur(12px);
+    box-shadow: var(--shadow);
     position: relative;
     overflow: hidden;
-    box-shadow: var(--shadow);
-  }
-  .result-card::before {
-    content: '';
-    position: absolute;
-    top: -40%; left: -40%; width: 180%; height: 180%;
-    background: conic-gradient(from 0deg, transparent 0%, var(--accent) 25%, transparent 50%, var(--accent-2) 75%, transparent 100%);
-    animation: rotate 5s linear infinite;
-    z-index: -1;
-    opacity: 0.1;
   }
   .result-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
   .result-title {
-    font-family: 'Space Grotesk', sans-serif;
-    font-weight: 700;
-    color: var(--accent);
-    font-size: 0.9rem;
-    letter-spacing: 1.5px;
-    text-transform: uppercase;
-    display: flex;
-    align-items: center;
-    gap: 8px;
+    font-family: var(--sign);
+    font-weight: 400;
+    font-size: 1.375rem;
+    line-height: 1.2;
+    color: var(--text);
+    margin: 0;
   }
   .result-text {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.85rem;
+    font-family: var(--mono);
+    font-size: 0.875rem;
     color: var(--text);
     white-space: pre-wrap;
     line-height: 1.7;
@@ -307,7 +249,7 @@
     margin-bottom: 12px;
   }
   .meta-item { display: flex; align-items: center; gap: 6px; }
-  .meta-item i { color: var(--accent-2); }
+  .meta-item i { color: var(--neon); }
 
   .btns-result { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 10px; }
   .btns-result button { padding: 9px 16px; font-size: 0.8rem; }
@@ -319,11 +261,11 @@
     left: 50%;
     transform: translateX(-50%) translateY(120px);
     background: var(--bg-2);
-    border: 1px solid var(--accent);
+    border: 1px solid var(--neon);
     color: var(--text);
     padding: 14px 24px;
     border-radius: 10px;
-    font-family: 'Space Grotesk', sans-serif;
+    font-family: var(--sans);
     font-size: 0.85rem;
     z-index: 1000;
     transition: transform 0.35s cubic-bezier(0.2,0.8,0.2,1), opacity 0.3s;
@@ -345,51 +287,157 @@
     border-radius: 10px;
     padding: 14px;
   }
-  .tip-card strong { color: var(--accent); font-family: 'Space Grotesk', sans-serif; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.5px; display: block; margin-bottom: 6px; }
+  .tip-card strong { color: var(--neon); font-family: var(--sans); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.5px; display: block; margin-bottom: 6px; }
   .tip-card small { color: var(--text-dim); font-size: 0.78rem; line-height: 1.5; }
 
   /* STATUS */
-  #status { font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; margin-top: 10px; min-height: 1.2em; }
+  #status { font-family: var(--mono); font-size: 0.8rem; margin-top: 10px; min-height: 1.2em; }
   #status.ok { color: var(--ok); }
   #status.err { color: var(--danger); }
   #status.info { color: var(--text-dim); }
 
   /* FOOTER */
   footer { text-align: center; color: var(--text-dim); font-size: 0.75rem; margin-top: 34px; line-height: 1.7; }
-  footer a { color: var(--accent); text-decoration: none; }
-  footer a:hover { color: var(--accent-2); text-shadow: 0 0 10px var(--accent-glow); }
+  footer a { color: var(--neon); text-decoration: none; }
+  footer a:hover { color: var(--text); }
 
-  .help { font-size: 0.78rem; color: var(--text-dim); margin-top: 6px; }
+  /* STAGE / PREVIEW */
+  .bench {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 440px);
+    gap: 48px;
+    align-items: start;
+  }
+  .ask { font-family: var(--sign); font-size: 1.625rem; line-height: 1.2; display: block; margin-bottom: 12px; }
+  .help { font-size: 0.9375rem; color: var(--text-dim); margin-top: 10px; max-width: 60ch; }
 
-  .word-count {
-    float: right;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.75rem;
-    font-weight: 600;
-    padding: 4px 10px;
-    border-radius: 10px;
-    background: rgba(139, 92, 246, 0.1);
-    color: var(--accent);
-    border: 1px solid rgba(139, 92, 246, 0.2);
+  .stage { position: sticky; top: 16px; max-height: calc(100vh - 32px); overflow-y: auto; background: var(--bg-2); border-radius: 18px; padding: 20px; scrollbar-width: thin; scrollbar-color: var(--line-strong) transparent; }
+  .viewer { --vh: 270px; container-type: inline-size; height: var(--vh); display: grid; place-items: center; }
+  .frame {
+    --fh: min(var(--vh), 100cqw / var(--r));
+    height: var(--fh);
+    width: calc(var(--fh) * var(--r));
+    position: relative;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    border-radius: 4px;
+    container-type: size;
   }
+  .frame > *, .scene > * { position: absolute; inset: 0; }
+  .scene { background: linear-gradient(var(--s1), var(--s2) 82%); transform: scale(var(--zoom)); transform-origin: var(--tx) 50%; transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1); }
+  .scene .orb { inset: auto; width: 34cqmin; height: 34cqmin; left: var(--ox); top: var(--oy); border-radius: 50%; background: var(--orb); transform: translate(-50%, -50%); filter: blur(var(--haze)); }
+  .scene .hill { inset: auto 0 -1px; width: 100%; height: calc(var(--land) * 1.75); fill: var(--h1); filter: blur(var(--haze)); }
+  .scene .hill.near { height: var(--land); fill: var(--h2); filter: none; }
+  .scene .tower { inset: auto auto calc(var(--land) * 0.62) var(--tx); height: var(--th); width: auto; aspect-ratio: 60 / 160; transform: translateX(-50%); overflow: visible; }
+  .tower .body { fill: var(--h2); } .tower .band { fill: var(--h1); } .tower .lamp { fill: var(--orb); }
 
-  /* ANIMATIONS */
-  @keyframes pulseGlow {
-    0%,100% { box-shadow: 0 0 20px var(--accent-glow), 0 0 35px rgba(6, 182, 212, 0.2); }
-    50% { box-shadow: 0 0 35px var(--accent-glow), 0 0 70px rgba(139, 92, 246, 0.3); }
-  }
-  @keyframes rotate {
-    from { transform: rotate(0deg); }
-    to { transform: rotate(360deg); }
-  }
-  @keyframes fadeInUp {
-    from { opacity: 0; transform: translateY(20px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-  .fade-in { animation: fadeInUp 0.5s ease-out both; }
+  .frame[data-composition="centered"], .frame[data-composition="symmetry"] { --tx: 50%; --ox: 50%; --oy: 38%; }
+  .frame[data-composition="low-angle"] { --land: 13%; --th: 74cqh; }
+  .frame[data-composition="high-angle"] { --land: 52%; --th: 36cqh; --oy: 14%; }
+  .frame[data-composition="wide-shot"] { --th: 28cqh; --land: 20%; }
+  .frame[data-camera="24mm"] { --zoom: 1; }
+  .frame[data-camera="50mm"] { --zoom: 1.25; }
+  .frame[data-camera="85mm"] { --zoom: 1.45; --haze: 3px; }
+  .frame[data-camera="telephoto"] { --zoom: 1.75; }
+  .frame[data-camera="macro"] { --zoom: 2.5; --haze: 4px; }
 
-  .spinner { display: inline-block; width: 16px; height: 16px; border: 2px solid var(--border); border-top-color: var(--accent); border-radius: 50%; animation: spin 0.8s linear infinite; }
-  @keyframes spin { to { transform: rotate(360deg); } }
+  .light { pointer-events: none; }
+  .frame[data-lighting="cinematic"] .light { background: radial-gradient(circle at 60% 40%, transparent 35%, rgba(3, 20, 26, 0.62)); }
+  .frame[data-lighting="golden"] .light { background: linear-gradient(250deg, rgba(255, 190, 80, 0.7), rgba(226, 104, 30, 0.25)); mix-blend-mode: soft-light; }
+  .frame[data-lighting="neon"] .light { background: radial-gradient(circle at 0 70%, rgba(255, 50, 95, 0.75), transparent 60%), radial-gradient(circle at 100% 60%, rgba(20, 205, 215, 0.7), transparent 60%); mix-blend-mode: hard-light; }
+  .frame[data-lighting="soft"] .light { background: rgba(255, 250, 240, 0.26); }
+  .frame[data-lighting="dramatic"] .light { background: linear-gradient(115deg, rgba(4, 8, 9, 0.85) 25%, transparent 62%); }
+  .frame[data-lighting="volumetric"] .light { background: repeating-conic-gradient(from 100deg at var(--ox) var(--oy), rgba(255, 240, 195, 0.36) 0 9deg, transparent 13deg 24deg); -webkit-mask: linear-gradient(#000 40%, transparent); mask: linear-gradient(#000 40%, transparent); }
+
+  .look { pointer-events: none; }
+  .frame[data-style="cinematic"] .look { background: linear-gradient(#050b0c 9%, transparent 9% 91%, #050b0c 91%); }
+  .frame[data-style="cyberpunk"] .look { background: repeating-linear-gradient(rgba(3, 14, 18, 0.34) 0 1px, transparent 1px 4px); }
+  .frame[data-style="fantasy"] .look { background: radial-gradient(circle, #fff 1px, transparent 1.6px) 6px 9px / 41px 37px, radial-gradient(circle, #fff 0.8px, transparent 1.3px) 22px 20px / 29px 53px; -webkit-mask: linear-gradient(#000, transparent 60%); mask: linear-gradient(#000, transparent 60%); }
+  .frame[data-style="anime"] .scene :is(.hill, .tower), .frame[data-medium="illustration"] .scene :is(.hill, .tower) { stroke: #0c1416; stroke-width: 2.5; }
+  .frame[data-style="anime"] .orb, .frame[data-medium="illustration"] .orb { box-shadow: 0 0 0 2px #0c1416; }
+
+  .opt {
+    display: grid;
+    grid-template-columns: 116px minmax(0, 1fr);
+    gap: 10px 20px;
+    padding: 15px 0;
+    border-top: 1px solid var(--line);
+  }
+  .opt-name { font-weight: 500; font-size: 0.9375rem; padding-top: 7px; }
+
+  .frame[data-style="oil"] .scene, .frame[data-medium="painting"] .scene { filter: url(#brush); }
+
+  .guides { opacity: 0.6; --g: rgba(255, 255, 255, 0.8); }
+  .frame[data-composition="rule-of-thirds"] .guides { background:
+    linear-gradient(90deg, transparent calc(33.33% - 0.5px), var(--g) 0 calc(33.33% + 0.5px), transparent 0 calc(66.66% - 0.5px), var(--g) 0 calc(66.66% + 0.5px), transparent 0),
+    linear-gradient(transparent calc(33.33% - 0.5px), var(--g) 0 calc(33.33% + 0.5px), transparent 0 calc(66.66% - 0.5px), var(--g) 0 calc(66.66% + 0.5px), transparent 0); }
+  .frame[data-composition="symmetry"] .guides { background: linear-gradient(90deg, transparent calc(50% - 0.5px), var(--g) 0 calc(50% + 0.5px), transparent 0); }
+  .frame[data-composition="centered"] .guides { inset: 20%; border: 1px solid var(--g); }
+
+  #colorChips .chip::before {
+    content: '';
+    width: 30px; height: 14px;
+    border-radius: 3px;
+    background: linear-gradient(90deg, var(--s1) 25%, var(--h1) 25% 50%, var(--s2) 50% 75%, var(--orb) 75%);
+    box-shadow: 0 0 0 1px rgba(7, 31, 33, 0.45);
+  }
+  #lightingChips .chip::before {
+    content: '';
+    width: 16px; height: 16px;
+    border-radius: 50%;
+    background: var(--lamp);
+    box-shadow: 0 0 0 1px rgba(7, 31, 33, 0.45);
+  }
+  #lightingChips [data-val="cinematic"] { --lamp: linear-gradient(120deg, #f2a765 35%, #17606b 65%); }
+  #lightingChips [data-val="golden"] { --lamp: linear-gradient(#ffdf8e, #e8842c); }
+  #lightingChips [data-val="neon"] { --lamp: linear-gradient(90deg, #ff4f6d 50%, #35d0d8 50%); }
+  #lightingChips [data-val="soft"] { --lamp: radial-gradient(#fffaf0, #c9cfc6); }
+  #lightingChips [data-val="dramatic"] { --lamp: linear-gradient(120deg, #f6efe0 42%, #101415 44%); }
+  #lightingChips [data-val="volumetric"] { --lamp: repeating-conic-gradient(from 10deg at 50% 0, #ffeebb 0 12deg, #6f8a86 12deg 26deg); }
+  #ratioChips .chip::before {
+    content: '';
+    height: 14px;
+    aspect-ratio: var(--r);
+    border: 1.5px solid currentColor;
+    border-radius: 2px;
+  }
+  #ratioChips [data-val="21:9"]::before, #ratioChips [data-val="16:9"]::before { height: 11px; }
+
+  [data-val="1:1"], .frame[data-ratio="1:1"] { --r: 1; }
+  [data-val="16:9"], .frame[data-ratio="16:9"] { --r: 1.7778; }
+  [data-val="9:16"], .frame[data-ratio="9:16"] { --r: 0.5625; }
+  [data-val="3:2"], .frame[data-ratio="3:2"] { --r: 1.5; }
+  [data-val="4:5"], .frame[data-ratio="4:5"] { --r: 0.8; }
+  [data-val="21:9"], .frame[data-ratio="21:9"] { --r: 2.3333; }
+
+  [data-val="vibrant"], .frame[data-color="vibrant"] { --s1: #15599c; --s2: #ff8d5e; --orb: #ffd23f; --h1: #d43d60; --h2: #2b1a4a; }
+  [data-val="muted"], .frame[data-color="muted"] { --s1: #7d8d94; --s2: #c9c0b0; --orb: #ece3cf; --h1: #8a8578; --h2: #474d4a; }
+  [data-val="monochrome"], .frame[data-color="monochrome"] { --s1: #3a3a3a; --s2: #b4b4b4; --orb: #f2f2f2; --h1: #6c6c6c; --h2: #1b1b1b; }
+  [data-val="pastel"], .frame[data-color="pastel"] { --s1: #a9d6e8; --s2: #fbd5cf; --orb: #fff3c4; --h1: #b5d8ba; --h2: #6f9c92; }
+  [data-val="high-contrast"], .frame[data-color="high-contrast"] { --s1: #14181b; --s2: #14181b; --orb: #fafafa; --h1: #dd3a2e; --h2: #06090a; }
+  [data-val="warm"], .frame[data-color="warm"] { --s1: #a63a24; --s2: #f7a84b; --orb: #ffe09a; --h1: #8a2f22; --h2: #3d1512; }
+  [data-val="cool"], .frame[data-color="cool"] { --s1: #0e3a63; --s2: #7fc0cf; --orb: #e4f5f4; --h1: #2e6680; --h2: #0d2738; }
+
+  .below { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 440px); gap: 48px; margin-top: 56px; padding-top: 40px; border-top: 1px solid var(--line); }
+
+  @media (max-width: 960px) {
+    header, .bench, .below, footer { grid-template-columns: minmax(0, 1fr); }
+    header { padding: 28px 0; }
+    .bench { gap: 24px; }
+    .below { gap: 40px; margin-top: 40px; }
+    .stage { position: static; max-height: none; }
+  }
+  @media (max-width: 560px) {
+    .opt { grid-template-columns: minmax(0, 1fr); }
+    .opt-name { padding-top: 0; }
+    .chip { min-height: 40px; }
+    .stage { margin: 0 -8px; padding: 16px; }
+    .btns { grid-template-columns: 1fr 1fr; }
+    .btns .primary { grid-column: 1 / -1; }
+  }
+  @media (prefers-reduced-motion: reduce) { *, *::before { animation: none !important; transition: none !important; } }
+
+  .below { margin-top: 56px; padding-top: 40px; border-top: 1px solid var(--line); }
 </style>
 </head>
 <body>
@@ -399,7 +447,7 @@
     <h1>PromptStudio</h1>
     <p>Generate high-quality AI image prompts for Leonardo.ai, Midjourney, Stable Diffusion & DALL·E — free, client-side, neon aesthetic.</p>
     <div class="tag"><i class="fa-solid fa-shield-halved"></i> 100% Client-Side · No Data Collected · MIT Licensed</div>
-  </div>
+  </header>
 
   <div class="warn-banner">
     <i class="fa-solid fa-circle-info"></i>
@@ -409,178 +457,239 @@
     </div>
   </div>
 
-  <!-- PROMPT BUILDER -->
-  <div class="card">
-    <label for="subject">What do you want to create?</label>
-    <input type="text" id="subject" placeholder="e.g. cyberpunk samurai, futuristic city, neon wolf, alien landscape" autocomplete="off">
-    <p class="help">Type a subject or idea. The builder expands it with style, lighting, camera, and composition modifiers.</p>
-
-    <label class="toggle-row">
-      <input type="checkbox" id="enhance" checked />
-      <strong>AI Enhance</strong> — expand short ideas into detailed prompts automatically
-    </label>
-
-    <div class="row row-3" style="margin-top: 16px;">
-      <div>
-        <label>Style</label>
-        <div class="chip-group" id="styleChips">
-          <div class="chip active" data-val="photorealistic">Photorealistic</div>
-          <div class="chip" data-val="anime">Anime</div>
-          <div class="chip" data-val="3d">3D Render</div>
-          <div class="chip" data-val="cyberpunk">Cyberpunk</div>
-          <div class="chip" data-val="oil">Oil Painting</div>
-          <div class="chip" data-val="digital">Digital Art</div>
-          <div class="chip" data-val="cinematic">Cinematic</div>
-          <div class="chip" data-val="fantasy">Fantasy</div>
+  <main>
+    <div class="bench">
+      <!-- PROMPT BUILDER -->
+      <section aria-label="Prompt builder">
+        <label class="ask" for="subject">What do you want to create?</label>
+        <input type="text" id="subject" placeholder="e.g. cyberpunk samurai, neon wolf, alien landscape" autocomplete="off">
+        <p class="help">Type a subject or idea. The builder expands it with style, lighting, camera, and composition modifiers.</p>
+        <label class="toggle-row">
+          <input type="checkbox" id="enhance" checked />
+          <span><strong>AI Enhance</strong> — expand short ideas into detailed prompts automatically</span>
+        </label>
+        <div class="opt" role="group" aria-labelledby="styleChipsName">
+          <div class="opt-name" id="styleChipsName">Style</div>
+          <div class="chip-group" id="styleChips">
+            <div class="chip active" data-val="photorealistic">Photorealistic</div>
+            <div class="chip" data-val="anime">Anime</div>
+            <div class="chip" data-val="3d">3D Render</div>
+            <div class="chip" data-val="cyberpunk">Cyberpunk</div>
+            <div class="chip" data-val="oil">Oil Painting</div>
+            <div class="chip" data-val="digital">Digital Art</div>
+            <div class="chip" data-val="cinematic">Cinematic</div>
+            <div class="chip" data-val="fantasy">Fantasy</div>
+            <button type="button" class="chip active" data-val="photorealistic" aria-pressed="true">Photorealistic</button>
+            <button type="button" class="chip" data-val="anime" aria-pressed="false">Anime</button>
+            <button type="button" class="chip" data-val="3d" aria-pressed="false">3D Render</button>
+            <button type="button" class="chip" data-val="cyberpunk" aria-pressed="false">Cyberpunk</button>
+            <button type="button" class="chip" data-val="oil" aria-pressed="false">Oil Painting</button>
+            <button type="button" class="chip" data-val="digital" aria-pressed="false">Digital Art</button>
+            <button type="button" class="chip" data-val="cinematic" aria-pressed="false">Cinematic</button>
+            <button type="button" class="chip" data-val="fantasy" aria-pressed="false">Fantasy</button>
+          </div>
         </div>
-      </div>
-      <div>
-        <label>Medium</label>
-        <div class="chip-group" id="mediumChips">
-          <div class="chip active" data-val="photography">Photography</div>
-          <div class="chip" data-val="illustration">Illustration</div>
-          <div class="chip" data-val="painting">Painting</div>
-          <div class="chip" data-val="sculpture">Sculpture</div>
-          <div class="chip" data-val="concept">Concept Art</div>
-          <div class="chip" data-val="pixel">Pixel Art</div>
+        <div class="opt" role="group" aria-labelledby="mediumChipsName">
+          <div class="opt-name" id="mediumChipsName">Medium</div>
+          <div class="chip-group" id="mediumChips">
+            <div class="chip active" data-val="photography">Photography</div>
+            <div class="chip" data-val="illustration">Illustration</div>
+            <div class="chip" data-val="painting">Painting</div>
+            <div class="chip" data-val="sculpture">Sculpture</div>
+            <div class="chip" data-val="concept">Concept Art</div>
+            <div class="chip" data-val="pixel">Pixel Art</div>
+            <button type="button" class="chip active" data-val="photography" aria-pressed="true">Photography</button>
+            <button type="button" class="chip" data-val="illustration" aria-pressed="false">Illustration</button>
+            <button type="button" class="chip" data-val="painting" aria-pressed="false">Painting</button>
+            <button type="button" class="chip" data-val="sculpture" aria-pressed="false">Sculpture</button>
+            <button type="button" class="chip" data-val="concept" aria-pressed="false">Concept Art</button>
+            <button type="button" class="chip" data-val="pixel" aria-pressed="false">Pixel Art</button>
+          </div>
         </div>
-      </div>
-      <div>
-        <label>Lighting</label>
-        <div class="chip-group" id="lightingChips">
-          <div class="chip active" data-val="cinematic">Cinematic</div>
-          <div class="chip" data-val="golden">Golden Hour</div>
-          <div class="chip" data-val="neon">Neon</div>
-          <div class="chip" data-val="soft">Soft</div>
-          <div class="chip" data-val="dramatic">Dramatic</div>
-          <div class="chip" data-val="volumetric">Volumetric</div>
+        <div class="opt" role="group" aria-labelledby="lightingChipsName">
+          <div class="opt-name" id="lightingChipsName">Lighting</div>
+          <div class="chip-group" id="lightingChips">
+            <div class="chip active" data-val="cinematic">Cinematic</div>
+            <div class="chip" data-val="golden">Golden Hour</div>
+            <div class="chip" data-val="neon">Neon</div>
+            <div class="chip" data-val="soft">Soft</div>
+            <div class="chip" data-val="dramatic">Dramatic</div>
+            <div class="chip" data-val="volumetric">Volumetric</div>
+            <button type="button" class="chip active" data-val="cinematic" aria-pressed="true">Cinematic</button>
+            <button type="button" class="chip" data-val="golden" aria-pressed="false">Golden Hour</button>
+            <button type="button" class="chip" data-val="neon" aria-pressed="false">Neon</button>
+            <button type="button" class="chip" data-val="soft" aria-pressed="false">Soft</button>
+            <button type="button" class="chip" data-val="dramatic" aria-pressed="false">Dramatic</button>
+            <button type="button" class="chip" data-val="volumetric" aria-pressed="false">Volumetric</button>
+          </div>
         </div>
-      </div>
-    </div>
+        <div class="opt" role="group" aria-labelledby="cameraChipsName">
+          <div class="opt-name" id="cameraChipsName">Camera / Lens</div>
+          <div class="chip-group" id="cameraChips">
+            <div class="chip active" data-val="35mm">35mm</div>
+            <div class="chip" data-val="50mm">50mm</div>
+            <div class="chip" data-val="85mm">85mm</div>
+            <div class="chip" data-val="24mm">24mm Wide</div>
+            <div class="chip" data-val="macro">Macro</div>
+            <div class="chip" data-val="telephoto">Telephoto</div>
+            <button type="button" class="chip active" data-val="35mm" aria-pressed="true">35mm</button>
+            <button type="button" class="chip" data-val="50mm" aria-pressed="false">50mm</button>
+            <button type="button" class="chip" data-val="85mm" aria-pressed="false">85mm</button>
+            <button type="button" class="chip" data-val="24mm" aria-pressed="false">24mm Wide</button>
+            <button type="button" class="chip" data-val="macro" aria-pressed="false">Macro</button>
+            <button type="button" class="chip" data-val="telephoto" aria-pressed="false">Telephoto</button>
+          </div>
+        </div>
+        <div class="opt" role="group" aria-labelledby="compositionChipsName">
+          <div class="opt-name" id="compositionChipsName">Composition</div>
+          <div class="chip-group" id="compositionChips">
+            <div class="chip active" data-val="rule-of-thirds">Rule of Thirds</div>
+            <div class="chip" data-val="centered">Centered</div>
+            <div class="chip" data-val="symmetry">Symmetry</div>
+            <div class="chip" data-val="low-angle">Low Angle</div>
+            <div class="chip" data-val="high-angle">High Angle</div>
+            <div class="chip" data-val="wide-shot">Wide Shot</div>
+            <button type="button" class="chip active" data-val="rule-of-thirds" aria-pressed="true">Rule of Thirds</button>
+            <button type="button" class="chip" data-val="centered" aria-pressed="false">Centered</button>
+            <button type="button" class="chip" data-val="symmetry" aria-pressed="false">Symmetry</button>
+            <button type="button" class="chip" data-val="low-angle" aria-pressed="false">Low Angle</button>
+            <button type="button" class="chip" data-val="high-angle" aria-pressed="false">High Angle</button>
+            <button type="button" class="chip" data-val="wide-shot" aria-pressed="false">Wide Shot</button>
+          </div>
+        </div>
+        <div class="opt" role="group" aria-labelledby="colorChipsName">
+          <div class="opt-name" id="colorChipsName">Color Palette</div>
+          <div class="chip-group" id="colorChips">
+            <div class="chip active" data-val="vibrant">Vibrant</div>
+            <div class="chip" data-val="muted">Muted</div>
+            <div class="chip" data-val="monochrome">Monochrome</div>
+            <div class="chip" data-val="pastel">Pastel</div>
+            <div class="chip" data-val="high-contrast">High Contrast</div>
+            <div class="chip" data-val="warm">Warm</div>
+            <div class="chip" data-val="cool">Cool</div>
+            <button type="button" class="chip active" data-val="vibrant" aria-pressed="true">Vibrant</button>
+            <button type="button" class="chip" data-val="muted" aria-pressed="false">Muted</button>
+            <button type="button" class="chip" data-val="monochrome" aria-pressed="false">Monochrome</button>
+            <button type="button" class="chip" data-val="pastel" aria-pressed="false">Pastel</button>
+            <button type="button" class="chip" data-val="high-contrast" aria-pressed="false">High Contrast</button>
+            <button type="button" class="chip" data-val="warm" aria-pressed="false">Warm</button>
+            <button type="button" class="chip" data-val="cool" aria-pressed="false">Cool</button>
+          </div>
+        </div>
+        <div class="opt" role="group" aria-labelledby="ratioChipsName">
+          <div class="opt-name" id="ratioChipsName">Aspect Ratio</div>
+          <div class="chip-group" id="ratioChips">
+            <div class="chip active" data-val="1:1">1:1 Square</div>
+            <div class="chip" data-val="16:9">16:9 Wide</div>
+            <div class="chip" data-val="9:16">9:16 Tall</div>
+            <div class="chip" data-val="3:2">3:2 Photo</div>
+            <div class="chip" data-val="4:5">4:5 Portrait</div>
+            <div class="chip" data-val="21:9">21:9 Ultrawide</div>
+            <button type="button" class="chip active" data-val="1:1" aria-pressed="true">1:1 Square</button>
+            <button type="button" class="chip" data-val="16:9" aria-pressed="false">16:9 Wide</button>
+            <button type="button" class="chip" data-val="9:16" aria-pressed="false">9:16 Tall</button>
+            <button type="button" class="chip" data-val="3:2" aria-pressed="false">3:2 Photo</button>
+            <button type="button" class="chip" data-val="4:5" aria-pressed="false">4:5 Portrait</button>
+            <button type="button" class="chip" data-val="21:9" aria-pressed="false">21:9 Ultrawide</button>
+          </div>
+        </div>
+        <div class="opt" role="group" aria-labelledby="modelChipsName">
+          <div class="opt-name" id="modelChipsName">AI Model Target</div>
+          <div class="chip-group" id="modelChips">
+            <div class="chip active" data-val="leonardo">Leonardo.ai</div>
+            <div class="chip" data-val="midjourney">Midjourney</div>
+            <div class="chip" data-val="sdxl">Stable Diffusion XL</div>
+            <div class="chip" data-val="dalle">DALL·E 3</div>
+            <button type="button" class="chip active" data-val="leonardo" aria-pressed="true">Leonardo.ai</button>
+            <button type="button" class="chip" data-val="midjourney" aria-pressed="false">Midjourney</button>
+            <button type="button" class="chip" data-val="sdxl" aria-pressed="false">Stable Diffusion XL</button>
+            <button type="button" class="chip" data-val="dalle" aria-pressed="false">DALL·E 3</button>
+          </div>
+        </div>
+      </section>
 
-    <div class="row row-3" style="margin-top: 12px;">
-      <div>
-        <label>Camera / Lens</label>
-        <div class="chip-group" id="cameraChips">
-          <div class="chip active" data-val="35mm">35mm</div>
-          <div class="chip" data-val="50mm">50mm</div>
-          <div class="chip" data-val="85mm">85mm</div>
-          <div class="chip" data-val="24mm">24mm Wide</div>
-          <div class="chip" data-val="macro">Macro</div>
-          <div class="chip" data-val="telephoto">Telephoto</div>
-        </div>
+      <div class="btns">
+        <button class="action primary" id="generateBtn"><i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i> Generate Prompt</button>
+        <button class="action" id="randomBtn"><i class="fa-solid fa-dice" aria-hidden="true"></i> Randomize</button>
+        <button class="action quiet" id="clearBtn">Clear</button>
       </div>
-      <div>
-        <label>Composition</label>
-        <div class="chip-group" id="compositionChips">
-          <div class="chip active" data-val="rule-of-thirds">Rule of Thirds</div>
-          <div class="chip" data-val="centered">Centered</div>
-          <div class="chip" data-val="symmetry">Symmetry</div>
-          <div class="chip" data-val="low-angle">Low Angle</div>
-          <div class="chip" data-val="high-angle">High Angle</div>
-          <div class="chip" data-val="wide-shot">Wide Shot</div>
-        </div>
-      </div>
-      <div>
-        <label>Color Palette</label>
-        <div class="chip-group" id="colorChips">
-          <div class="chip active" data-val="vibrant">Vibrant</div>
-          <div class="chip" data-val="muted">Muted</div>
-          <div class="chip" data-val="monochrome">Monochrome</div>
-          <div class="chip" data-val="pastel">Pastel</div>
-          <div class="chip" data-val="high-contrast">High Contrast</div>
-          <div class="chip" data-val="warm">Warm</div>
-          <div class="chip" data-val="cool">Cool</div>
-        </div>
-      </div>
-    </div>
+      <div id="status" class="info" role="status"></div>
 
-    <div class="row row-2" style="margin-top: 12px;">
-      <div>
-        <label>Aspect Ratio</label>
-        <div class="chip-group" id="ratioChips">
-          <div class="chip active" data-val="1:1">1:1 Square</div>
-          <div class="chip" data-val="16:9">16:9 Wide</div>
-          <div class="chip" data-val="9:16">9:16 Tall</div>
-          <div class="chip" data-val="3:2">3:2 Photo</div>
-          <div class="chip" data-val="4:5">4:5 Portrait</div>
-          <div class="chip" data-val="21:9">21:9 Ultrawide</div>
+      <!-- STAGE -->
+      <section class="stage" aria-label="Generated prompt">
+        <div class="viewer" aria-hidden="true">
+          <div class="frame" id="frame">
+            <div class="scene">
+              <div class="orb"></div>
+              <svg class="hill" viewBox="0 0 400 100" preserveAspectRatio="none"><path d="M-9 109V62C40 40 70 22 112 34c38 11 58 34 96 24 44-12 70-58 112-52 40 6 60 34 89 46v57z"/></svg>
+              <svg class="tower" viewBox="0 0 60 160"><path class="body" d="M19 50h22l8 112H11z"/><path class="band" d="M17.3 74h25.4l1.6 22H15.7zM14.200 118h31.600l1.600 22H12.600z"/><path class="lamp" d="M21 27h18v17H21z"/><path class="body" d="M13 44h34v6H13zM18 27Q30 5 42 27z"/></svg>
+              <svg class="hill near" viewBox="0 0 400 100" preserveAspectRatio="none"><path d="M-9 109V46C50 24 96 14 150 26c60 13 90 34 150 26 44-6 74-18 109-14v71z"/></svg>
+            </div>
+            <div class="light"></div>
+            <div class="look"></div>
+            <div class="guides"></div>
+          </div>
+          <svg width="0" height="0" style="position:absolute"><filter id="brush"><feTurbulence type="fractalNoise" baseFrequency="0.035 0.09" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="16"/></filter></svg>
         </div>
-      </div>
-      <div>
-        <label>AI Model Target</label>
-        <div class="chip-group" id="modelChips">
-          <div class="chip active" data-val="leonardo">Leonardo.ai</div>
-          <div class="chip" data-val="midjourney">Midjourney</div>
-          <div class="chip" data-val="sdxl">Stable Diffusion XL</div>
-          <div class="chip" data-val="dalle">DALL·E 3</div>
-        </div>
-      </div>
+      </section>
     </div>
+  </main>
 
-    <div class="btns">
-      <button class="primary" id="generateBtn"><i class="fa-solid fa-wand-magic-sparkles"></i> Generate Prompt</button>
-      <button id="randomBtn"><i class="fa-solid fa-dice"></i> Randomize</button>
-      <button class="ghost" id="clearBtn"><i class="fa-solid fa-eraser"></i> Clear</button>
-    </div>
-    <div id="status" class="info"></div>
-  </div>
+  <div class="below">
+    <!-- RESULT -->
+    <section class="result-card fade-in">
+      <div class="result-header">
+        <div class="result-title"><i class="fa-solid fa-wand-magic-sparkles"></i> Generated Prompt</div>
+      </div>
+      <div id="promptResult" class="result-text">Generate your first prompt to see it here...</div>
+      <div class="result-meta">
+        <span><span id="wordCount">0</span> words</span>
+        <span><span id="estTime">&lt;30s</span> generate</span>
+        <span id="modelLabel">Leonardo.ai</span>
+      </div>
+      <div class="btns-result">
+        <button class="action" id="copyBtn"><i class="fa-regular fa-copy" aria-hidden="true"></i> Copy</button>
+        <button class="action" id="saveBtn"><i class="fa-regular fa-bookmark" aria-hidden="true"></i> Save</button>
+        <button class="action" id="exportBtn"><i class="fa-solid fa-download" aria-hidden="true"></i> Export</button>
+        <button class="action" id="enhanceMoreBtn">Enhance More</button>
+        <button class="action" id="negativeBtn">Negative Prompt</button>
+      </div>
+      <div id="negativePrompt" style="margin-top:12px;padding:14px;background:rgba(139, 92, 246, 0.08);border:1px solid var(--neon);border-radius:10px;font-family:'JetBrains Mono',monospace;font-size:0.8rem;color:var(--text-dim);display:none;"></div>
+    </section>
 
-  <!-- RESULT -->
-  <div class="result-card fade-in">
-    <div class="result-header">
-      <div class="result-title"><i class="fa-solid fa-wand-magic-sparkles"></i> Generated Prompt</div>
-      <div style="display:flex;gap:8px;">
-        <button class="ghost" id="copyBtn"><i class="fa-regular fa-copy"></i> Copy</button>
-        <button class="ghost" id="saveBtn"><i class="fa-solid fa-bookmark"></i> Save</button>
-        <button class="ghost danger" id="exportBtn"><i class="fa-solid fa-download"></i> Export</button>
+    <!-- SAVED -->
+    <section>
+      <div class="bar">
+        <h2>Saved Prompts</h2>
+        <button class="action quiet" id="clearSavedBtn">Clear All</button>
       </div>
-    </div>
-    <div id="promptResult" class="result-text">Generate your first prompt to see it here...</div>
-    <div class="result-meta">
-      <div class="meta-item"><i class="fa-solid fa-hashtag"></i> <span id="wordCount">0</span> words</div>
-      <div class="meta-item"><i class="fa-solid fa-clock"></i> <span id="estTime">&lt;30s</span> generate</div>
-      <div class="meta-item"><i class="fa-solid fa-tag"></i> <span id="modelLabel">Leonardo.ai</span></div>
-    </div>
-    <div class="btns-result">
-      <button class="ghost" id="enhanceMoreBtn"><i class="fa-solid fa-wand-magic"></i> Enhance More</button>
-      <button class="ghost" id="negativeBtn"><i class="fa-solid fa-eye-slash"></i> Negative Prompt</button>
-    </div>
-    <div id="negativePrompt" style="margin-top:12px;padding:14px;background:rgba(139, 92, 246, 0.08);border:1px solid var(--accent);border-radius:10px;font-family:'JetBrains Mono',monospace;font-size:0.8rem;color:var(--text-dim);display:none;"></div>
-  </div>
+      <div id="savedList"></div>
+      <p id="noSaved">No saved prompts yet — generate and save your favorites.</p>
+    </section>
 
-  <!-- SAVED -->
-  <div class="card">
-    <div style="display:flex;justify-content:space-between;align-items:center;">
-      <h3><i class="fa-solid fa-folder-open"></i> Saved Prompts</h3>
-      <button class="ghost" id="clearSavedBtn" style="padding:6px 12px;font-size:0.75rem;"><i class="fa-solid fa-trash"></i> Clear All</button>
-    </div>
-    <div id="savedList"></div>
-    <div id="noSaved" style="color:var(--text-dim);font-size:0.85rem;font-style:italic;margin-top:14px;">No saved prompts yet — generate and save your favorites.</div>
-  </div>
-
-  <!-- TIPS -->
-  <div class="card">
-    <h3><i class="fa-solid fa-lightbulb"></i> Prompt Tips</h3>
-    <div class="tip-grid">
-      <div class="tip-card">
-        <strong>Be Specific</strong>
-        <small>Instead of "a cat," try "a fluffy Maine Coon cat on a windowsill, golden hour light."</small>
-      </div>
-      <div class="tip-card">
-        <strong>Quality Modifiers</strong>
-        <small>Use "8k, highly detailed, masterpiece, trending on ArtStation" to boost quality.</small>
-      </div>
-      <div class="tip-card">
-        <strong>Negative Prompts</strong>
-        <small>Tell the AI what to avoid: "blurry, low quality, distorted, extra fingers."</small>
-      </div>
-    </div>
+    <!-- TIPS -->
+    <section>
+      <h2>Prompt Tips</h2>
+      <dl>
+        <dt>Be Specific</dt>
+        <dd>Instead of "a cat," try "a fluffy Maine Coon cat on a windowsill, golden hour light."</dd>
+        <dt>Quality Modifiers</dt>
+        <dd>Use "8k, highly detailed, masterpiece, trending on ArtStation" to boost quality.</dd>
+        <dt>Negative Prompts</dt>
+        <dd>Tell the AI what to avoid: "blurry, low quality, distorted, extra fingers."</dd>
+      </dl>
+    </section>
   </div>
 
   <footer>
-    <p>PromptStudio · Built by <a href="https://t.me/WOLV090" target="_blank">Wolver (@WOLVup)</a> · <a href="https://github.com/wolverup/promptstudio" target="_blank">GitHub</a></p>
-    <p>AI generation results vary by model. Always review generated content before use.</p>
+    <div>
+      <strong>Open Source &amp; Privacy-First</strong>
+      <p>Everything runs in your browser. No prompts, images, or personal data are ever stored or uploaded. Free forever, MIT licensed.</p>
+    </div>
+    <div>
+      <p>PromptStudio · Built by <a href="https://t.me/WOLV090" target="_blank" rel="noopener">Wolver (@WOLVup)</a> · <a href="https://github.com/wolverup/promptstudio" target="_blank" rel="noopener">GitHub</a></p>
+      <p>AI generation results vary by model. Always review generated content before use.</p>
+    </div>
   </footer>
 </div>
 
@@ -684,9 +793,14 @@
   function setupChipGroup(group, key) {
     group.forEach(chip => {
       chip.addEventListener('click', () => {
-        group.forEach(c => c.classList.remove('active'));
+        group.forEach(c => {
+          c.classList.remove('active');
+          c.setAttribute('aria-pressed', 'false');
+        });
         chip.classList.add('active');
+        chip.setAttribute('aria-pressed', 'true');
         state[key] = chip.dataset.val;
+        updateSketch();
       });
     });
   }
@@ -753,10 +867,11 @@
     const resultEl = document.getElementById('promptResult');
     resultEl.textContent = prompt;
     document.getElementById('wordCount').textContent = prompt.split(/\s+/).length;
+    showModel(state.model);
 
     const negEl = document.getElementById('negativePrompt');
     const negText = NEGATIVE_PROMPTS[state.style] || NEGATIVE_PROMPTS.default;
-    negEl.innerHTML = '<strong style="color:var(--accent);">Negative Prompt:</strong> ' + negText;
+    negEl.innerHTML = '<strong style="color:var(--neon);">Negative Prompt:</strong> ' + negText;
 
     showStatus('Prompt generated!', 'ok');
     saveToHistory(prompt);
@@ -849,6 +964,7 @@
   document.getElementById('negativeBtn').addEventListener('click', () => {
     const neg = document.getElementById('negativePrompt');
     neg.style.display = neg.style.display === 'none' ? 'block' : 'none';
+    if (neg.style.display === 'block') neg.scrollIntoView({ block: 'nearest' });
   });
 
   // ---------- SAVED ----------
@@ -864,29 +980,37 @@
     none.style.display = 'none';
     saved.forEach((item, idx) => {
       const el = document.createElement('div');
-      el.className = 'chip';
-      el.style.background = 'rgba(139, 92, 246, 0.08)';
-      el.style.borderColor = 'var(--accent)';
-      el.style.color = 'var(--text)';
-      el.style.cursor = 'pointer';
+      el.className = 'saved';
       el.title = item.text;
-      el.textContent = (item.text.length > 40 ? item.text.slice(0, 40) + '…' : item.text) + ' [' + item.model + ']';
-      el.onclick = () => {
+      const load = document.createElement('button');
+      load.type = 'button';
+      load.className = 'saved-load';
+      load.title = item.text;
+      const text = document.createElement('span');
+      text.className = 'saved-text';
+      text.textContent = item.text;
+      const model = document.createElement('span');
+      model.className = 'saved-model';
+      const modelChip = document.querySelector('#modelChips [data-val="' + item.model + '"]');
+      model.textContent = modelChip ? modelChip.textContent : item.model;
+      load.append(text, model);
+      load.onclick = () => {
         document.getElementById('promptResult').textContent = item.text;
         document.getElementById('wordCount').textContent = item.text.split(/\s+/).length;
+        showModel(item.model);
         showStatus('Loaded saved prompt!', 'ok');
       };
-      const del = document.createElement('span');
-      del.innerHTML = ' <i class="fa-solid fa-trash" style="font-size:0.7rem;color:var(--danger);margin-left:6px;"></i>';
-      del.style.cursor = 'pointer';
-      del.onclick = (e) => {
-        e.stopPropagation();
+      const del = document.createElement('button');
+      del.type = 'button';
+      del.className = 'saved-del';
+      del.setAttribute('aria-label', 'Delete saved prompt');
+      del.innerHTML = '<i class="fa-solid fa-trash" aria-hidden="true"></i>';
+      del.onclick = () => {
         saved.splice(idx, 1);
         localStorage.setItem('promptstudio_prompts', JSON.stringify(saved));
         renderSaved();
-        showStatus('Removed from saved.', 'info');
       };
-      el.appendChild(del);
+      el.append(load, del);
       list.appendChild(el);
     });
   }
@@ -917,6 +1041,22 @@
     el.className = type;
     setTimeout(() => { el.textContent = ''; }, 4000);
   }
+
+  function showModel(model) {
+    const chip = document.querySelector('#modelChips [data-val="' + model + '"]');
+    document.getElementById('modelLabel').textContent = chip ? chip.textContent : model;
+  }
+
+  function updateSketch() {
+    const frame = document.getElementById('frame');
+    ['style', 'medium', 'lighting', 'camera', 'composition', 'color', 'ratio'].forEach(key => {
+      frame.dataset[key] = state[key];
+    });
+    const label = (id) => document.querySelector('#' + id + ' .chip.active').textContent;
+    document.getElementById('caption').textContent =
+      'Framing sketch: ' + label('cameraChips') + ', ' + label('compositionChips') + ', ' + state.ratio;
+  }
+  updateSketch();
 </script>
 </body>
 </html>
