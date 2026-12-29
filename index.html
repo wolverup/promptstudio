@@ -1,133 +1,174 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="neon">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#0a192f">
-<title>TokenScanner — AI Image Prompt Generator</title>
-<meta name="description" content="Free AI image prompt generator for Leonardo.ai, Midjourney, Stable Diffusion. Client-side only, no data collected. Create high-quality prompts in seconds.">
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#05050a">
+<title>TokenScanner — AI Prompt Studio</title>
+<meta name="description" content="Free viral AI image prompt generator for Leonardo.ai, Midjourney, Stable Diffusion & DALL·E. Client-side only, neon aesthetic, no signup.">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
 <style>
   :root {
-    --bg: #0a192f;
-    --bg-2: #112240;
-    --bg-3: #1a2f4d;
-    --accent: #64ffda;
-    --accent-dim: #4fd1b8;
-    --accent-glow: rgba(100, 255, 218, 0.15);
-    --text: #ccd6f6;
-    --text-dim: #8a93b8;
-    --danger: #ff5555;
-    --danger-bg: #2a1414;
-    --warn: #ffb86c;
-    --ok: #50fa7b;
-    --border: #233554;
-    --radius: 10px;
-    --shadow: 0 0 20px rgba(0,0,0,0.3);
+    --bg: #05050a;
+    --bg-2: #0a0a12;
+    --bg-3: #0f0f1a;
+    --neon-cyan: #00f3ff;
+    --neon-cyan-glow: rgba(0, 243, 255, 0.35);
+    --neon-pink: #ff00ff;
+    --neon-pink-glow: rgba(255, 0, 255, 0.35);
+    --neon-purple: #bc13fe;
+    --neon-purple-glow: rgba(188, 19, 254, 0.35);
+    --neon-yellow: #fdff00;
+    --text: #f8fafc;
+    --text-dim: #94a3b8;
+    --glass: rgba(15, 15, 26, 0.6);
+    --glass-border: rgba(255, 255, 255, 0.08);
+    --radius: 14px;
+    --shadow-neon: 0 0 30px rgba(0, 243, 255, 0.25);
+    --shadow-pink: 0 0 30px rgba(255, 0, 255, 0.25);
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  html, body {
+  html { scroll-behavior: smooth; }
+  body {
     background: var(--bg);
     color: var(--text);
     font-family: 'Inter', system-ui, sans-serif;
     line-height: 1.6;
     min-height: 100vh;
+    padding: 20px 16px 80px;
   }
-  body {
-    background: radial-gradient(ellipse at top, #16335f 0%, var(--bg) 55%);
-    background-attachment: fixed;
-    padding: 24px 16px 60px;
+  body::before {
+    content: '';
+    position: fixed;
+    top: -50%; left: -50%; width: 200vw; height: 200vw;
+    background: radial-gradient(circle at 20% 30%, rgba(0,243,255,0.06) 0%, transparent 40%),
+                radial-gradient(circle at 80% 70%, rgba(255,0,255,0.05) 0%, transparent 40%);
+    z-index: -1;
+    pointer-events: none;
   }
-  .wrap { max-width: 1100px; margin: 0 auto; }
+  .wrap { max-width: 1000px; margin: 0 auto; }
 
   /* HEADER */
-  header { text-align: center; margin-bottom: 28px; }
+  header { text-align: center; margin: 10px 0 26px; }
+  header .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 16px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--neon-cyan), var(--neon-purple));
+    color: #05050a;
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 800;
+    font-size: 0.75rem;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    box-shadow: var(--shadow-neon);
+    margin-bottom: 14px;
+    animation: pulseGlow 3s ease-in-out infinite;
+  }
   header h1 {
     font-family: 'Space Grotesk', sans-serif;
     font-weight: 800;
-    font-size: clamp(1.8rem, 5vw, 3rem);
-    color: var(--text);
-    letter-spacing: -0.5px;
-    margin-bottom: 8px;
+    font-size: clamp(2rem, 6vw, 3.5rem);
+    letter-spacing: -1px;
+    line-height: 1.1;
+    margin-bottom: 10px;
+    background: linear-gradient(135deg, #fff 0%, var(--neon-cyan) 40%, var(--neon-purple) 90%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-shadow: 0 0 40px rgba(0, 243, 255, 0.3);
   }
-  header h1 .brand { color: var(--accent); }
-  header p { color: var(--text-dim); margin-top: 6px; font-size: 0.95rem; }
-  header .tag { display: inline-block; margin-top: 12px; padding: 6px 14px; border-radius: 20px; border: 1px solid var(--border); color: var(--accent); font-family: 'Space Grotesk', sans-serif; font-size: 0.8rem; font-weight: 600; letter-spacing: 1px; background: var(--bg-3); }
-
-  /* WARNING BANNER */
-  .warn-banner {
-    background: var(--danger-bg);
-    border: 1px solid var(--danger);
-    border-radius: var(--radius);
-    padding: 14px 18px;
-    margin-bottom: 24px;
-    display: flex;
-    gap: 12px;
-    align-items: flex-start;
+  header p { color: var(--text-dim); font-size: 1rem; max-width: 620px; margin: 0 auto 16px; font-weight: 400; }
+  header .tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 18px;
+    border-radius: 10px;
+    border: 1px solid var(--glass-border);
+    background: var(--glass);
+    color: var(--neon-cyan);
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    font-size: 0.75rem;
+    letter-spacing: 1px;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 0 20px rgba(0, 243, 255, 0.15);
   }
-  .warn-banner i { color: var(--danger); font-size: 1.2rem; margin-top: 2px; }
-  .warn-banner strong { color: var(--danger); }
-  .warn-banner p { font-size: 0.88rem; color: #ffd6d6; }
 
   /* CARDS */
   .card {
-    background: var(--bg-2);
-    border: 1px solid var(--border);
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
     border-radius: var(--radius);
-    padding: 20px;
-    margin-bottom: 20px;
+    padding: 24px;
+    margin-bottom: 24px;
+    backdrop-filter: blur(16px);
+    box-shadow: 0 0 40px rgba(0,0,0,0.4);
+    position: relative;
+    overflow: hidden;
+  }
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; height: 1px;
+    background: linear-gradient(90deg, transparent, var(--neon-cyan), var(--neon-purple), transparent);
+    opacity: 0.6;
   }
   .card h3 {
     font-family: 'Space Grotesk', sans-serif;
     font-weight: 700;
-    font-size: 1rem;
-    color: var(--accent);
-    margin-bottom: 14px;
+    font-size: 0.95rem;
+    color: var(--neon-cyan);
+    margin-bottom: 16px;
     letter-spacing: 1px;
     text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    gap: 10px;
   }
-  .card h3 i { margin-right: 8px; color: var(--accent-dim); }
+  .card h3 i { color: var(--neon-purple); filter: drop-shadow(0 0 6px var(--neon-purple-glow)); }
 
   label {
     display: block;
     font-family: 'Space Grotesk', sans-serif;
     font-weight: 600;
-    font-size: 0.8rem;
-    color: var(--accent);
+    font-size: 0.72rem;
+    color: var(--text-dim);
     margin-bottom: 6px;
-    letter-spacing: 0.5px;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
   }
-  label small { font-weight: 400; color: var(--text-dim); font-size: 0.72rem; }
-
   input[type="text"], textarea, select {
     width: 100%;
-    background: var(--bg);
-    border: 1px solid var(--border);
-    border-radius: 8px;
+    background: rgba(5,5,10,0.6);
+    border: 1px solid var(--glass-border);
+    border-radius: 10px;
     color: var(--text);
     font-family: 'JetBrains Mono', monospace;
-    font-size: 0.92rem;
-    padding: 10px 12px;
+    font-size: 0.9rem;
+    padding: 12px 14px;
     resize: vertical;
-    transition: border-color 0.15s, box-shadow 0.15s;
+    transition: all 0.25s;
+    box-shadow: inset 0 0 15px rgba(0,0,0,0.4);
   }
   input[type="text"]:focus, textarea:focus, select:focus {
     outline: none;
-    border-color: var(--accent);
-    box-shadow: 0 0 0 3px var(--accent-glow);
+    border-color: var(--neon-cyan);
+    box-shadow: inset 0 0 15px rgba(0,0,0,0.4), 0 0 20px var(--neon-cyan-glow);
   }
-  textarea { min-height: 70px; }
+  textarea { min-height: 72px; }
 
-  .row { display: grid; gap: 12px; align-items: start; }
+  .row { display: grid; gap: 14px; align-items: start; }
   .row-2 { grid-template-columns: 1fr 1fr; }
   .row-3 { grid-template-columns: 1fr 1fr 1fr; }
   .row-4 { grid-template-columns: 1fr 1fr 1fr 1fr; }
-  @media (max-width: 768px) {
-    .row-2, .row-3, .row-4 { grid-template-columns: 1fr; }
-  }
+  @media (max-width: 768px) { .row-2, .row-3, .row-4 { grid-template-columns: 1fr; } }
 
-  /* CHIP GROUPS */
+  /* CHIPS */
   .chip-group {
     display: flex;
     flex-wrap: wrap;
@@ -135,24 +176,25 @@
     margin-top: 8px;
   }
   .chip {
-    padding: 6px 14px;
-    border-radius: 20px;
-    border: 1px solid var(--border);
-    background: var(--bg);
+    padding: 7px 16px;
+    border-radius: 999px;
+    border: 1px solid var(--glass-border);
+    background: rgba(5,5,10,0.5);
     color: var(--text-dim);
-    font-size: 0.82rem;
+    font-size: 0.78rem;
     cursor: pointer;
-    transition: all 0.2s;
+    transition: all 0.25s;
     font-family: 'Space Grotesk', sans-serif;
     font-weight: 600;
+    letter-spacing: 0.4px;
     user-select: none;
   }
-  .chip:hover { border-color: var(--accent-dim); color: var(--accent); }
+  .chip:hover { border-color: var(--neon-pink); color: var(--neon-pink); box-shadow: 0 0 15px var(--neon-pink-glow); }
   .chip.active {
-    background: var(--accent);
-    color: var(--bg);
-    border-color: var(--accent);
-    box-shadow: 0 0 12px var(--accent-glow);
+    background: linear-gradient(135deg, var(--neon-cyan), var(--neon-purple));
+    color: #05050a;
+    border-color: var(--neon-cyan);
+    box-shadow: 0 0 20px var(--shadow-neon);
   }
 
   /* TOGGLES */
@@ -164,170 +206,225 @@
     cursor: pointer;
     font-size: 0.85rem;
     color: var(--text-dim);
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 500;
+    letter-spacing: 0.4px;
   }
-  .toggle-row input { width: auto; cursor: pointer; }
+  .toggle-row input { width: auto; cursor: pointer; accent-color: var(--neon-cyan); }
   .toggle-row:hover { color: var(--text); }
 
   /* BUTTONS */
-  .btns { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 18px; }
+  .btns { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 20px; }
   button {
     font-family: 'Space Grotesk', sans-serif;
     font-weight: 700;
-    font-size: 0.9rem;
-    padding: 12px 22px;
-    border-radius: 8px;
-    border: 1px solid var(--accent);
-    background: transparent;
-    color: var(--accent);
+    font-size: 0.85rem;
+    padding: 13px 24px;
+    border-radius: 10px;
+    border: none;
+    background: linear-gradient(135deg, var(--neon-cyan), var(--neon-purple));
+    color: #05050a;
     cursor: pointer;
-    transition: all 0.2s;
+    transition: all 0.25s;
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    letter-spacing: 0.5px;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    box-shadow: var(--shadow-neon);
   }
-  button:hover:not(:disabled) { background: rgba(100,255,218,0.1); transform: translateY(-1px); }
-  button.primary { background: var(--accent); color: var(--bg); }
-  button.primary:hover:not(:disabled) { background: var(--accent-dim); box-shadow: 0 0 20px var(--accent-glow); }
-  button:disabled { opacity: 0.5; cursor: not-allowed; }
-  button.ghost { border-color: var(--border); color: var(--text-dim); }
-  button.ghost:hover:not(:disabled) { background: var(--border); color: var(--text); }
-  button.danger { border-color: var(--danger); color: var(--danger); }
-  button.danger:hover:not(:disabled) { background: var(--danger-bg); }
+  button:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 0 40px var(--shadow-neon), 0 0 60px var(--shadow-pink); filter: brightness(1.15); }
+  button:active { transform: translateY(0); }
+  button:disabled { opacity: 0.5; cursor: not-allowed; box-shadow: none; }
+  button.ghost {
+    background: transparent;
+    border: 1px solid var(--glass-border);
+    color: var(--text-dim);
+    box-shadow: none;
+  }
+  button.ghost:hover:not(:disabled) { border-color: var(--neon-cyan); color: var(--neon-cyan); box-shadow: 0 0 15px var(--neon-cyan-glow); }
+  button.danger {
+    background: linear-gradient(135deg, var(--neon-pink), var(--neon-purple));
+    color: #fff;
+    box-shadow: var(--shadow-pink);
+  }
+  button.danger:hover:not(:disabled) { box-shadow: 0 0 40px var(--shadow-pink); }
 
-  /* RESULT AREA */
+  /* RESULT */
   .result-card {
-    background: var(--bg-3);
-    border: 2px solid var(--accent);
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
     border-radius: var(--radius);
-    padding: 20px;
+    padding: 22px;
     margin-top: 20px;
+    backdrop-filter: blur(16px);
     position: relative;
     overflow: hidden;
+    box-shadow: var(--shadow-neon);
   }
   .result-card::before {
     content: '';
     position: absolute;
-    top: 0; left: 0; right: 0; height: 3px;
-    background: linear-gradient(90deg, var(--accent), var(--danger));
+    top: -50%; left: -50%; width: 200%; height: 200%;
+    background: conic-gradient(from 0deg, transparent 0%, var(--neon-cyan) 25%, transparent 50%, var(--neon-purple) 75%, transparent 100%);
+    animation: rotate 4s linear infinite;
+    z-index: -1;
+    opacity: 0.15;
   }
-  .result-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+  .result-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
   .result-title {
     font-family: 'Space Grotesk', sans-serif;
     font-weight: 700;
-    color: var(--accent);
-    font-size: 1rem;
-    letter-spacing: 1px;
+    color: var(--neon-cyan);
+    font-size: 0.9rem;
+    letter-spacing: 1.5px;
     text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    gap: 8px;
   }
   .result-text {
     font-family: 'JetBrains Mono', monospace;
-    font-size: 0.88rem;
+    font-size: 0.85rem;
     color: var(--text);
     white-space: pre-wrap;
-    line-height: 1.6;
-    background: var(--bg);
-    padding: 14px;
-    border-radius: 8px;
-    border: 1px solid var(--border);
-    margin-bottom: 12px;
-    max-height: 220px;
+    line-height: 1.7;
+    background: rgba(5,5,10,0.7);
+    padding: 16px;
+    border-radius: 10px;
+    border: 1px solid var(--glass-border);
+    margin-bottom: 14px;
+    max-height: 240px;
     overflow-y: auto;
+    box-shadow: inset 0 0 20px rgba(0,0,0,0.5);
   }
   .result-meta {
     display: flex;
     gap: 16px;
-    font-size: 0.78rem;
+    font-size: 0.75rem;
     color: var(--text-dim);
     margin-bottom: 12px;
   }
   .meta-item { display: flex; align-items: center; gap: 6px; }
-  .meta-item i { color: var(--accent-dim); }
+  .meta-item i { color: var(--neon-purple); }
+
+  .btns-result { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 10px; }
+  .btns-result button { padding: 9px 16px; font-size: 0.8rem; }
 
   /* TOAST */
   #toast {
     position: fixed;
-    bottom: 24px;
+    bottom: 28px;
     left: 50%;
-    transform: translateX(-50%) translateY(100px);
-    background: var(--bg-2);
-    border: 1px solid var(--accent);
+    transform: translateX(-50%) translateY(120px);
+    background: var(--glass);
+    border: 1px solid var(--neon-cyan);
     color: var(--text);
-    padding: 12px 20px;
-    border-radius: 8px;
+    padding: 14px 24px;
+    border-radius: 10px;
     font-family: 'Space Grotesk', sans-serif;
     font-size: 0.85rem;
     z-index: 1000;
-    transition: transform 0.3s, opacity 0.3s;
+    transition: transform 0.35s cubic-bezier(0.2,0.8,0.2,1), opacity 0.3s;
     opacity: 0;
-    box-shadow: 0 0 20px var(--accent-glow);
+    box-shadow: var(--shadow-neon);
+    backdrop-filter: blur(12px);
   }
   #toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
 
-  /* FOOTER */
-  footer { text-align: center; color: var(--text-dim); font-size: 0.78rem; margin-top: 30px; line-height: 1.7; }
-  footer a { color: var(--accent-dim); }
+  /* SAVED */
+  #savedList { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+  #noSaved { color: var(--text-dim); font-size: 0.85rem; font-style: italic; margin-top: 14px; }
 
-  /* HELP */
-  .help { font-size: 0.78rem; color: var(--text-dim); margin-top: 6px; }
-  .help code { background: var(--bg-3); padding: 1px 5px; border-radius: 4px; font-size: 0.75rem; }
-
-  /* SPINNER */
-  .spinner { display: inline-block; width: 14px; height: 14px; border: 2px solid var(--border); border-top-color: var(--accent); border-radius: 50%; animation: spin 0.8s linear infinite; }
-  @keyframes spin { to { transform: rotate(360deg); } }
+  /* TIPS */
+  .tip-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 14px; }
+  .tip-card {
+    background: rgba(5,5,10,0.5);
+    border: 1px solid var(--glass-border);
+    border-radius: 10px;
+    padding: 14px;
+  }
+  .tip-card strong { color: var(--neon-cyan); font-family: 'Space Grotesk', sans-serif; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.5px; display: block; margin-bottom: 6px; }
+  .tip-card small { color: var(--text-dim); font-size: 0.78rem; line-height: 1.5; }
 
   /* STATUS */
-  #status { font-family: 'JetBrains Mono', monospace; font-size: 0.82rem; margin-top: 10px; min-height: 1.2em; }
-  #status.ok { color: var(--ok); }
-  #status.err { color: var(--danger); }
+  #status { font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; margin-top: 10px; min-height: 1.2em; }
+  #status.ok { color: var(--neon-cyan); }
+  #status.err { color: var(--neon-pink); }
   #status.info { color: var(--text-dim); }
+
+  /* FOOTER */
+  footer { text-align: center; color: var(--text-dim); font-size: 0.75rem; margin-top: 34px; line-height: 1.7; }
+  footer a { color: var(--neon-cyan); text-decoration: none; }
+  footer a:hover { color: var(--neon-pink); text-shadow: 0 0 10px var(--neon-pink-glow); }
+
+  .help { font-size: 0.78rem; color: var(--text-dim); margin-top: 6px; }
 
   .word-count {
     float: right;
     font-family: 'JetBrains Mono', monospace;
-    font-size: 0.78rem;
-    font-weight: 500;
-    padding: 2px 10px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 4px 10px;
     border-radius: 10px;
-    background: var(--bg-3);
-    color: var(--text-dim);
-    border: 1px solid var(--border);
+    background: rgba(0,243,255,0.1);
+    color: var(--neon-cyan);
+    border: 1px solid rgba(0,243,255,0.2);
   }
+
+  /* ANIMATIONS */
+  @keyframes pulseGlow {
+    0%,100% { box-shadow: 0 0 20px rgba(0,243,255,0.4), 0 0 40px rgba(255,0,255,0.2); }
+    50% { box-shadow: 0 0 40px rgba(255,0,255,0.4), 0 0 80px rgba(0,243,255,0.3); }
+  }
+  @keyframes rotate {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .fade-in { animation: fadeInUp 0.5s ease-out both; }
+
+  .spinner { display: inline-block; width: 16px; height: 16px; border: 2px solid var(--glass-border); border-top-color: var(--neon-cyan); border-radius: 50%; animation: spin 0.8s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
 </style>
 </head>
 <body>
 <div class="wrap">
   <header>
-    <h1>TokenScanner <span class="brand">Prompt Studio</span></h1>
-    <p>Generate high-quality AI image prompts for Leonardo.ai, Midjourney, Stable Diffusion & DALL·E — free, client-side, no signup.</p>
+    <div class="badge"><i class="fa-solid fa-bolt"></i> NEON PROMPT STUDIO</div>
+    <h1>TokenScanner</h1>
+    <p>Generate viral, high-converting AI image prompts for Leonardo.ai, Midjourney, Stable Diffusion & DALL·E — free, client-side, neon aesthetic.</p>
     <div class="tag"><i class="fa-solid fa-shield-halved"></i> 100% Client-Side · No Data Collected · MIT Licensed</div>
   </div>
 
   <div class="warn-banner">
-    <i class="fa-solid fa-triangle-exclamation"></i>
+    <i class="fa-solid fa-circle-info"></i>
     <div>
       <strong>Open Source &amp; Privacy-First</strong>
-      <p>This tool runs entirely in your browser. No prompts are stored, uploaded, or shared. Generate as many as you want — free forever.</p>
+      <p>Everything runs in your browser. No prompts, images, or personal data are ever stored or uploaded. Free forever, MIT licensed.</p>
     </div>
   </div>
 
   <!-- PROMPT BUILDER -->
   <div class="card">
     <label for="subject">What do you want to create?</label>
-    <input type="text" id="subject" placeholder="e.g. cyberpunk samurai, futuristic city, portrait of a wolf, alien landscape" autocomplete="off">
-    <p class="help">Enter a subject or idea. The prompt builder will expand it with style, lighting, and quality modifiers.</p>
+    <input type="text" id="subject" placeholder="e.g. cyberpunk samurai, futuristic city, neon wolf, alien landscape" autocomplete="off">
+    <p class="help">Type a subject or idea. The builder expands it with style, lighting, camera, and quality modifiers automatically.</p>
 
     <label class="toggle-row">
       <input type="checkbox" id="enhance" checked />
-      <strong>AI Enhance</strong> — expand short ideas into detailed prompts automatically
+      <strong>AI Enhance</strong> — expand short ideas into detailed, viral-ready prompts
     </label>
 
-    <div class="row row-3" style="margin-top: 14px;">
+    <div class="row row-3" style="margin-top: 16px;">
       <div>
         <label>Style</label>
         <div class="chip-group" id="styleChips">
           <div class="chip active" data-val="photorealistic">Photorealistic</div>
-          <div class="chip" data-val="anime">Anime / Manga</div>
+          <div class="chip" data-val="anime">Anime</div>
           <div class="chip" data-val="3d">3D Render</div>
           <div class="chip" data-val="cyberpunk">Cyberpunk</div>
           <div class="chip" data-val="oil">Oil Painting</div>
@@ -420,22 +517,22 @@
       </div>
     </div>
 
-    <div class="btns" style="margin-top: 16px;">
-      <button class="primary" id="generateBtn"><i class="fa-solid fa-magic"></i> Generate Prompt</button>
+    <div class="btns">
+      <button class="primary" id="generateBtn"><i class="fa-solid fa-wand-magic-sparkles"></i> Generate Prompt</button>
       <button id="randomBtn"><i class="fa-solid fa-dice"></i> Randomize</button>
       <button class="ghost" id="clearBtn"><i class="fa-solid fa-eraser"></i> Clear</button>
     </div>
     <div id="status" class="info"></div>
   </div>
 
-  <!-- GENERATED PROMPT -->
-  <div class="result-card">
+  <!-- RESULT -->
+  <div class="result-card fade-in">
     <div class="result-header">
       <div class="result-title"><i class="fa-solid fa-wand-magic-sparkles"></i> Generated Prompt</div>
       <div style="display:flex;gap:8px;">
-        <button class="ghost" id="copyBtn" style="padding:6px 12px;font-size:0.8rem;"><i class="fa-regular fa-copy"></i> Copy</button>
-        <button class="ghost" id="saveBtn" style="padding:6px 12px;font-size:0.8rem;"><i class="fa-solid fa-bookmark"></i> Save</button>
-        <button class="ghost danger" id="exportBtn" style="padding:6px 12px;font-size:0.8rem;"><i class="fa-solid fa-download"></i> Export</button>
+        <button class="ghost" id="copyBtn"><i class="fa-regular fa-copy"></i> Copy</button>
+        <button class="ghost" id="saveBtn"><i class="fa-solid fa-bookmark"></i> Save</button>
+        <button class="ghost danger" id="exportBtn"><i class="fa-solid fa-download"></i> Export</button>
       </div>
     </div>
     <div id="promptResult" class="result-text">Generate your first prompt to see it here...</div>
@@ -444,45 +541,45 @@
       <div class="meta-item"><i class="fa-solid fa-clock"></i> <span id="estTime">&lt;30s</span> generate</div>
       <div class="meta-item"><i class="fa-solid fa-tag"></i> <span id="modelLabel">Leonardo.ai</span></div>
     </div>
-    <div class="btns" style="justify-content:flex-end;margin-top:8px;">
-      <button class="ghost" id="enhanceMoreBtn" style="padding:6px 14px;font-size:0.8rem;"><i class="fa-solid fa-wand-magic"></i> Enhance More</button>
-      <button class="ghost" id="negativeBtn" style="padding:6px 14px;font-size:0.8rem;"><i class="fa-solid fa-eye-slash"></i> Show Negative</button>
+    <div class="btns-result">
+      <button class="ghost" id="enhanceMoreBtn"><i class="fa-solid fa-wand-magic"></i> Enhance More</button>
+      <button class="ghost" id="negativeBtn"><i class="fa-solid fa-eye-slash"></i> Negative Prompt</button>
     </div>
-    <div id="negativePrompt" style="margin-top:10px;padding:10px;background:var(--danger-bg);border:1px solid var(--danger);border-radius:8px;font-family:'JetBrains Mono',monospace;font-size:0.82rem;color:#ffd6d6;display:none;"></div>
+    <div id="negativePrompt" style="margin-top:12px;padding:14px;background:rgba(255,0,255,0.08);border:1px solid var(--neon-pink);border-radius:10px;font-family:'JetBrains Mono',monospace;font-size:0.8rem;color:#ffd6d6;display:none;"></div>
   </div>
 
-  <!-- SAVED PROMPTS -->
+  <!-- SAVED -->
   <div class="card">
     <div style="display:flex;justify-content:space-between;align-items:center;">
       <h3><i class="fa-solid fa-folder-open"></i> Saved Prompts</h3>
-      <button class="ghost" id="clearSavedBtn" style="padding:4px 10px;font-size:0.75rem;"><i class="fa-solid fa-trash"></i> Clear All</button>
+      <button class="ghost" id="clearSavedBtn" style="padding:6px 12px;font-size:0.75rem;"><i class="fa-solid fa-trash"></i> Clear All</button>
     </div>
-    <div id="savedList" style="margin-top:12px;display:flex;flex-wrap:wrap;gap:10px;"></div>
-    <div id="noSaved" style="color:var(--text-dim);font-size:0.85rem;font-style:italic;margin-top:12px;">No saved prompts yet. Generate and save your favorites.</div>
+    <div id="savedList"></div>
+    <div id="noSaved" style="color:var(--text-dim);font-size:0.85rem;font-style:italic;margin-top:12px;">No saved prompts yet — generate and save your favorites.</div>
   </div>
 
   <!-- TIPS -->
   <div class="card">
     <h3><i class="fa-solid fa-lightbulb"></i> Prompt Tips</h3>
-    <div class="row row-3" style="margin-top:12px;">
-      <div>
-        <strong>Be Specific</strong><br>
-        <small style="color:var(--text-dim);">Instead of "a cat," try "a fluffy Maine Coon cat sitting on a windowsill, golden hour light."</small>
+    <div class="tip-grid">
+      <div class="tip-card">
+        <strong>Be Specific</strong>
+        <small>Instead of "a cat," try "a fluffy Maine Coon cat on a windowsill, golden hour light."</small>
       </div>
-      <div>
-        <strong>Add Quality Modifiers</strong><br>
-        <small style="color:var(--text-dim);">Words like "8k, highly detailed, masterpiece, trending on ArtStation" boost quality.</small>
+      <div class="tip-card">
+        <strong>Quality Modifiers</strong>
+        <small>Use "8k, highly detailed, masterpiece, trending on ArtStation" to boost quality.</small>
       </div>
-      <div>
-        <strong>Use Negative Prompts</strong><br>
-        <small style="color:var(--text-dim);">Tell the AI what to avoid: "blurry, low quality, distorted, extra fingers."</small>
+      <div class="tip-card">
+        <strong>Negative Prompts</strong>
+        <small>Tell the AI what to avoid: "blurry, low quality, distorted, extra fingers."</small>
       </div>
     </div>
   </div>
 
   <footer>
-    <p>TokenScanner — AI Prompt Studio · Built by Wolver (@WOLVup) · <a href="https://t.me/WOLV090" target="_blank">Telegram</a> · <a href="https://github.com/wolverup/tokenscanner" target="_blank">GitHub</a></p>
-    <p>Based on public internet data. AI generation results may vary by model. Always review generated content before use.</p>
+    <p>TokenScanner Prompt Studio · Built by <a href="https://t.me/WOLV090" target="_blank">Wolver (@WOLVup)</a> · <a href="https://github.com/wolverup/promptstudio" target="_blank">GitHub</a></p>
+    <p>AI generation results vary by model. Always review generated content before use.</p>
   </footer>
 </div>
 
@@ -503,14 +600,14 @@
 
   // ---------- PRESETS ----------
   const STYLE_PRESETS = {
-    photorealistic: { prefix: 'photorealistic, highly detailed, 8k resolution', suffix: 'shot on 35mm lens, f/1.8, sharp focus, natural lighting' },
-    anime: { prefix: 'anime style, manga illustration, cel shaded, vibrant colors', suffix: 'by Studio Ghibli and Makoto Shinkai, clean line art' },
-    '3d': { prefix: '3D render, octane render, unreal engine 5, ray tracing', suffix: 'detailed textures, studio lighting, 8k' },
-    cyberpunk: { prefix: 'cyberpunk aesthetic, neon lights, futuristic, synthwave', suffix: 'dark cityscape, holographic, high contrast' },
-    oil: { prefix: 'oil painting, canvas texture, impasto, classical art', suffix: 'by Rembrandt and Van Gogh, rich colors' },
-    digital: { prefix: 'digital art, concept art, trending on ArtStation', suffix: 'detailed, sharp focus, professional' },
-    cinematic: { prefix: 'cinematic shot, movie still, anamorphic lens', suffix: 'color graded, dramatic composition' },
-    fantasy: { prefix: 'fantasy art, epic, magical, otherworldly', suffix: 'by Greg Rutkowski and Alan Lee, detailed' }
+    photorealistic: { prefix: 'photorealistic, highly detailed, 8k resolution, raw photo', suffix: 'shot on 35mm lens, f/1.8, sharp focus, natural lighting, masterpiece' },
+    anime: { prefix: 'anime style, manga illustration, cel shaded, vibrant colors', suffix: 'by Studio Ghibli and Makoto Shinkai, clean line art, 8k' },
+    '3d': { prefix: '3D render, octane render, unreal engine 5, ray tracing', suffix: 'detailed textures, studio lighting, 8k, masterpiece' },
+    cyberpunk: { prefix: 'cyberpunk aesthetic, neon lights, futuristic, synthwave', suffix: 'dark cityscape, holographic, high contrast, 8k' },
+    oil: { prefix: 'oil painting, canvas texture, impasto, classical art', suffix: 'by Rembrandt and Van Gogh, rich colors, masterpiece' },
+    digital: { prefix: 'digital art, concept art, trending on ArtStation', suffix: 'detailed, sharp focus, professional, 8k' },
+    cinematic: { prefix: 'cinematic shot, movie still, anamorphic lens', suffix: 'color graded, dramatic composition, 8k' },
+    fantasy: { prefix: 'fantasy art, epic, magical, otherworldly', suffix: 'by Greg Rutkowski and Alan Lee, detailed, 8k' }
   };
 
   const MEDIUM_MODIFIERS = {
@@ -567,7 +664,7 @@
   };
 
   const NEGATIVE_PROMPTS = {
-    default: 'blurry, low quality, distorted, extra fingers, mutated hands, poorly drawn face, mutation, deformed, blurry, dehydrated, bad anatomy, bad proportions, extra limbs, cloned face, disfigured, gross proportions, malformed limbs, missing arms, missing legs, extra arms, extra legs, fused fingers, too many fingers, long neck, cross-eyed, mutated hands, polar lowres, bad body, bad hands, text, error, missing fingers, missing digit, extra digits, cropped, worst quality, low quality, normal quality, jpeg artifacts, signature, watermark, username, blurry',
+    default: 'blurry, low quality, distorted, extra fingers, mutated hands, poorly drawn face, mutation, deformed, bad anatomy, bad proportions, extra limbs, cloned face, disfigured, gross proportions, malformed limbs, missing arms, missing legs, extra arms, extra legs, fused fingers, too many fingers, long neck, cross-eyed, mutated hands, polar lowres, bad body, bad hands, text, error, missing fingers, missing digit, extra digits, cropped, worst quality, low quality, normal quality, jpeg artifacts, signature, watermark, username, blurry',
     photorealistic: 'cartoon, anime, illustration, painting, drawing, art, CGI, render, fake, blurry, low quality',
     anime: 'photorealistic, 3D, realistic, Western cartoon, blurry, low quality',
     '3d': '2D, flat, drawing, painting, sketch, blurry, low quality'
@@ -589,7 +686,6 @@
         group.forEach(c => c.classList.remove('active'));
         chip.classList.add('active');
         state[key] = chip.dataset.val;
-        updateStatus('Updated ' + key + ' to ' + chip.dataset.val);
       });
     });
   }
@@ -603,7 +699,7 @@
   setupChipGroup(ratioChips, 'ratio');
   setupChipGroup(modelChips, 'model');
 
-  // ---------- SUBJECT INPUT ----------
+  // ---------- SUBJECT ----------
   const subjectEl = document.getElementById('subject');
   const enhanceEl = document.getElementById('enhance');
 
@@ -634,7 +730,6 @@
     let prompt = '';
 
     if (state.enhance) {
-      // Build enhanced prompt
       const parts = [];
       parts.push(subj);
       parts.push(style.prefix);
@@ -648,25 +743,21 @@
 
       prompt = parts.join(', ');
     } else {
-      // Simple prompt
       prompt = subj + ', ' + style.prefix + ', ' + style.suffix;
       if (modelSuffix) prompt += ', ' + modelSuffix;
     }
 
-    // Clean up double spaces/commas
     prompt = prompt.replace(/,+/g, ', ').replace(/\s+/g, ' ').trim();
 
-    // Display
     const resultEl = document.getElementById('promptResult');
     resultEl.textContent = prompt;
     document.getElementById('wordCount').textContent = prompt.split(/\s+/).length;
 
-    // Negative prompt
     const negEl = document.getElementById('negativePrompt');
     const negText = NEGATIVE_PROMPTS[state.style] || NEGATIVE_PROMPTS.default;
-    negEl.innerHTML = '<strong>Negative Prompt:</strong> ' + negText;
+    negEl.innerHTML = '<strong style="color:var(--neon-pink);">Negative Prompt:</strong> ' + negText;
 
-    showStatus('Prompt generated successfully!', 'ok');
+    showStatus('Prompt generated!', 'ok');
     saveToHistory(prompt);
   }
 
@@ -691,7 +782,6 @@
     subjectEl.value = pick(subjects);
     state.subject = subjectEl.value;
 
-    // Click random chips from each group
     const clickRandom = (group) => group[Math.floor(Math.random() * group.length)].click();
     clickRandom(styleChips);
     clickRandom(mediumChips);
@@ -760,7 +850,7 @@
     neg.style.display = neg.style.display === 'none' ? 'block' : 'none';
   });
 
-  // ---------- SAVED PROMPTS ----------
+  // ---------- SAVED ----------
   function renderSaved() {
     const saved = JSON.parse(localStorage.getItem('tokenscanner_prompts') || '[]');
     const list = document.getElementById('savedList');
@@ -774,8 +864,8 @@
     saved.forEach((item, idx) => {
       const el = document.createElement('div');
       el.className = 'chip';
-      el.style.background = 'var(--bg-3)';
-      el.style.borderColor = 'var(--accent-dim)';
+      el.style.background = 'rgba(5,5,10,0.6)';
+      el.style.borderColor = 'var(--neon-cyan)';
       el.style.color = 'var(--text)';
       el.style.cursor = 'pointer';
       el.title = item.text;
@@ -786,14 +876,14 @@
         showStatus('Loaded saved prompt!', 'ok');
       };
       const del = document.createElement('span');
-      del.innerHTML = ' <i class="fa-solid fa-trash" style="font-size:0.7rem;color:var(--danger);margin-left:6px;"></i>';
+      del.innerHTML = ' <i class="fa-solid fa-trash" style="font-size:0.7rem;color:var(--neon-pink);margin-left:6px;"></i>';
       del.style.cursor = 'pointer';
       del.onclick = (e) => {
         e.stopPropagation();
         saved.splice(idx, 1);
         localStorage.setItem('tokenscanner_prompts', JSON.stringify(saved));
         renderSaved();
-        showStatus('Removed from saved!', 'info');
+        showStatus('Removed from saved.', 'info');
       };
       el.appendChild(del);
       list.appendChild(el);
@@ -813,26 +903,18 @@
   document.getElementById('randomBtn').addEventListener('click', generateRandom);
   document.getElementById('clearBtn').addEventListener('click', clearAll);
 
-  // Enter key generates
   subjectEl.addEventListener('keypress', (e) => {
     if (e.key === 'Enter') generatePrompt();
   });
 
   // ---------- INIT ----------
   renderSaved();
-  updateStatus('Ready — enter a subject and generate your first prompt.');
 
   function showStatus(msg, type = 'info') {
     const el = document.getElementById('status');
     el.textContent = msg;
     el.className = type;
     setTimeout(() => { el.textContent = ''; }, 4000);
-  }
-
-  function updateStatus(msg) {
-    const el = document.getElementById('status');
-    el.textContent = msg;
-    el.className = 'info';
   }
 </script>
 </body>
